@@ -70,6 +70,26 @@ article ul { padding-left: 1.4rem; }
   aside a { display: block; margin: 8px 0 0; }
   article { padding: 46px 0; }
 }
-@media (max-width: 355px) {
-  header { flex-direction: column; gap: 5px; }
+header nav { margin-left: auto; }
+.language {
+  margin-left: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 15px;
+  text-decoration: none;
+  font-size: .85rem;
+}
+.language:hover { border-color: var(--mint); }
+:lang(zh) h1 { font-family: "Songti SC", "STSong", serif; letter-spacing: .015em; line-height: 1.32; }
+:lang(zh) .hero h1 { font-size: clamp(2.1rem, 5.3vw, 4.65rem); }
+:lang(zh) em { font-style: normal; }
+:lang(zh) p, :lang(zh) li { line-height: 1.9; }
+:lang(zh) article a { text-underline-offset: .22em; }
+@media (max-width: 760px) {
+  :lang(zh) .hero h1 { font-size: clamp(2rem, 10.5vw, 3.6rem); }
+}
+@media (max-width: 510px) {
+  header { flex-wrap: wrap; gap: 8px; padding-bottom: 4px; }
+  header nav { order: 3; width: 100%; justify-content: space-between; }
+  .language { min-width: 64px; text-align: center; }
 }
