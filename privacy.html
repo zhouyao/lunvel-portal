@@ -3,128 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Lunvel</title>
-  <meta name="description" content="Lunvel privacy policy: no account, no analytics, no data collection. Your notes, recordings, preferences and listening history stay on your device.">
+  <title>Privacy policy — Lunvel</title>
+  <meta name="description" content="How Lunvel handles your recordings, listening preferences and device permissions.">
+  <meta name="theme-color" content="#090e12">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="moon" aria-hidden="true"></span>LUNVEL</a>
-      <nav class="site" aria-label="Site">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
-    </div>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt="">LUNVEL</a>
+    <nav aria-label="Main"><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav>
   </header>
-
   <main class="wrap">
-    <article class="page">
-      <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: December 17, 2026</p>
-
-      <p>Lunvel is designed to work without an account and without sending your personal data to us. This Privacy Policy explains what information is stored on your device, which optional permissions the app can use, and the choices you have.</p>
-
-      <h2>The short version</h2>
-      <ul>
-        <li><strong>No account.</strong> You can use every feature without signing up, logging in, or giving us your name or email address.</li>
-        <li><strong>No analytics, advertising, or tracking.</strong> The app does not include third-party analytics, advertising SDKs, or cross-app tracking.</li>
-        <li><strong>No developer server.</strong> Lunvel does not operate a cloud account, and we do not receive your soundscapes, notes, recordings, health data, or listening history.</li>
-        <li><strong>On-device processing.</strong> Sound generation, mix creation, room analysis, and listening history are processed and stored locally on your device.</li>
-        <li><strong>You are in control.</strong> You can delete in-app content, revoke permissions in iOS Settings, or delete the app to remove its local data.</li>
-      </ul>
-
-      <h2>Information stored on your device</h2>
-      <p>To remember your preferences and personalize the experience, Lunvel stores the following locally in the app&rsquo;s container on your device:</p>
-      <ul>
-        <li>Preferences and settings, such as volume, balance, timer choices, reminder settings, and whether guidance or pure-black display is enabled.</li>
-        <li>Favorites, saved mix recipes, custom rituals, room mixes, and the names you give them.</li>
-        <li>Recent listening sessions, including listening dates, durations, breathing cycles completed, scene or mix names, and the gentle feedback labels you choose (for example, &ldquo;calmer&rdquo; or &ldquo;too much&rdquo;).</li>
-        <li>Listening calendar data, such as active dates and recent playback entries.</li>
-        <li>The most recent night note, if you choose to write one (see below).</li>
-      </ul>
-      <p>This information stays on your device. We do not have access to it and do not transmit it to our servers.</p>
-
-      <h2>Optional permissions and features</h2>
-
-      <h3>Microphone — room scan and personal sounds</h3>
-      <p>Lunvel uses the microphone only when you actively start a room scan or record a personal sound. You can use the rest of the app without granting microphone access.</p>
-      <ul>
-        <li><strong>Room scan:</strong> The app samples approximately eight seconds of audio to analyze energy in three frequency bands and choose a mix. The scan does not recognize speech, conversations, or voices, and it is not a noise measurement or decibel meter. The temporary scan file is deleted after analysis finishes or is cancelled.</li>
-        <li><strong>Personal sounds:</strong> You can record up to 60 seconds of audio or import an audio file you choose. Recordings are stored locally on your device, protected by device authentication (Face ID, Touch ID, or your device passcode), and can be deleted from within the app at any time. They are not uploaded to us.</li>
-      </ul>
-
-      <h3>Apple Health (HealthKit) — optional and read-only</h3>
-      <p>Lunvel can optionally request read-only access to heart rate and heart rate variability (HRV) data from Apple Health. Access is entirely optional; all features remain usable without it.</p>
-      <ul>
-        <li>HRV may be displayed to you inside the app for your own reference.</li>
-        <li>If you turn on the optional &ldquo;adapt rhythm to heart rate&rdquo; setting, during foreground playback Lunvel reads heart-rate samples from the last 15 minutes once per minute and gently adjusts the rhythm layer&rsquo;s depth by up to 8%. It does not change your breathing pace or main volume.</li>
-        <li>Raw health samples are not written into Lunvel&rsquo;s preferences or listening history, are not uploaded to us, and are not used for advertising, marketing, or diagnosis.</li>
-        <li>You can turn this feature off in the app at any time or revoke Lunvel&rsquo;s access in the Apple Health app.</li>
-      </ul>
-
-      <h3>Face ID / device authentication</h3>
-      <p>Lunvel can use iOS Local Authentication to protect access to your personal sounds. Biometric data is handled by iOS; Lunvel never receives or stores your biometric data.</p>
-
-      <h3>Notifications</h3>
-      <p>If you enable daily bedtime or morning reminders, Lunvel schedules local notifications on your device. Reminders are not operated through a push server, and we do not receive information about whether you enable or interact with them.</p>
-
-      <h3>Files and sharing</h3>
-      <p>Lunvel accesses files or photos only when you choose to import an audio file, export a backup, or create and share a sound card. Those actions happen at your request and under your control.</p>
-
-      <h3>Apple Watch, widgets, and Live Activities</h3>
-      <p>Lunvel&rsquo;s Apple Watch app, widgets, and Live Activities communicate with the paired iPhone through Apple&rsquo;s system frameworks. Data used by these features stays within your device ecosystem and is not sent to us.</p>
-
-      <h2>Night notes</h2>
-      <p>If you use the night note feature, the text you write is stored locally as a file with data protection and is excluded from the app&rsquo;s JSON backup. It is not included in notifications or health data, is not uploaded, and is saved, viewed, or deleted only when you choose to do so. We do not receive its contents.</p>
-
-      <h2>Backups and sharing</h2>
-      <p>You can export a JSON backup from within the app to move your preferences to another device. The backup includes your preferences, favorites, mixes, listening dates, and custom names. It does not include audio files, night notes, health authorization, or health samples. The backup file is saved wherever you choose, and you are responsible for keeping it safe.</p>
-      <p>If you create a shareable sound card, the image is generated on your device. Lunvel does not upload it or publish it on your behalf.</p>
-
-      <h2>Purchases and subscriptions</h2>
-      <p>If Lunvel offers paid features or auto-renewable subscriptions, purchases are processed by Apple through the App Store. We do not receive your payment card details. Apple may provide us with aggregated sales and subscription reports that do not identify you personally. You can manage or cancel subscriptions in your App Store account settings.</p>
-
-      <h2>Data retention and deletion</h2>
-      <ul>
-        <li>You can delete saved favorites, recipes, personal sounds, night notes, and other in-app content from within the app.</li>
-        <li>Deleting the app removes Lunvel&rsquo;s local data from your device, subject to iOS behavior and any device backups you control.</li>
-        <li>Backup files you export remain under your control; we do not keep a copy.</li>
-        <li>Because we do not operate an account system or collect your personal data, there is no developer-side profile to delete. If you contact us through our public issue tracker, the information you choose to post there is handled by GitHub under its own policies.</li>
-      </ul>
-
-      <h2>Children&rsquo;s privacy</h2>
-      <p>Lunvel is not directed to children under 13 (or the minimum age required in your jurisdiction). We do not knowingly collect personal information from children. Because the app does not require an account and stores data locally, no personal profile is created by us.</p>
-
-      <h2>International users</h2>
-      <p>Lunvel processes the information described above on your device. We do not transfer your personal data to our own servers or sell it. Apple&rsquo;s App Store, Health, and iCloud services are operated by Apple and governed by Apple&rsquo;s privacy policy.</p>
-
-      <h2>Your choices and rights</h2>
-      <p>You can control app permissions at any time in iOS Settings, manage or revoke Health access in the Apple Health app, and delete local data by removing items in the app or deleting the app. If you have questions about privacy or your rights, you can contact us through our support page.</p>
-
-      <h2>Changes to this policy</h2>
-      <p>We may update this Privacy Policy as the app evolves. When we do, we will update the effective date on this page. If a change is material, we will take reasonable steps to make it clear in the app or on this site.</p>
-
-      <h2>Health and safety disclaimer</h2>
-      <p>Lunvel is a relaxation and sleep-habit aid, not a medical device. It is not intended to diagnose, treat, cure, or prevent any disease or condition, including insomnia, anxiety, or attention-related conditions. Soundscapes and breathing guidance are provided for general relaxation and focus support only. If you have a health concern, please consult a qualified professional.</p>
-
-      <h2>Contact</h2>
-      <p>Questions about this Privacy Policy or Lunvel&rsquo;s privacy practices can be sent through our public support tracker: <a href="https://github.com/zhouyao/lunvel--portal/issues">github.com/zhouyao/lunvel--portal/issues</a>. Please do not include sensitive personal information, recordings, or health data in a public issue.</p>
-
-      <p class="updated">Last updated: December 17, 2026</p>
+    <article>
+      <h1>Privacy policy</h1>
+      <p class="meta">Updated December 21, 2026</p>
+      <p>Lunvel works without an account. It processes recordings and listening data on your device. Lunvel does not send your recordings or listening data to us or to advertisers. The app uses no third-party analytics or tracking tools.</p>
+      <h2>Audio and device access</h2>
+      <p>Lunvel asks for microphone access when you choose to record. You can listen to built-in sounds without granting access. Importing a file saves a local audio copy. The app analyzes audio locally to draw a waveform, classify the sound and blend it into playback.</p>
+      <p>Recordings and imported audio copies are stored in the app container and their folder is excluded from device backups. Audio names, favorites and sound profiles are stored with preferences. iOS may back up preferences and listening history according to your device settings.</p>
+      <p>By default, iOS verifies your identity before you open personal sounds. Lunvel receives the result of verification and cannot access your passcode, face or fingerprint. Turning off Lock my sounds allows anyone using your unlocked device to access recordings.</p>
+      <h2>Playback, reminders and retention</h2>
+      <p>Lunvel stores playback preferences, favorites, listening totals and up to 20 recent sessions, including dates, duration, sound selections and any feedback you give. These help restore playback and personalize sound choices. Older sessions are replaced as new sessions are saved. iOS may display playback controls and remaining time on the Lock Screen.</p>
+      <p>Optional bedtime reminders are local notifications scheduled by iOS. Turn off the reminder in Lunvel to cancel it. You can revoke microphone or notification access at any time in iOS Settings.</p>
+      <h2>Deleting your data</h2>
+      <p>Open My sounds, tap the pencil and use the trash icon to delete a recording, its name and its sound profile. This leaves any original file outside Lunvel intact. Session history may retain a local reference to the deleted sound. Use Delete App in iOS to remove the remaining local app data. Offload App keeps that data. Existing device backups are managed separately through your backup settings.</p>
+      <h2>Support and questions</h2>
+      <p>When you choose to email <a href="mailto:zhouyaosh@gmail.com">zhouyaosh@gmail.com</a>, we receive the address and information you send to handle your request. You can use the same address to ask us to delete support correspondence. Please do not send recordings. The website is hosted on GitHub Pages and is subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy practices</a>.</p>
     </article>
   </main>
-
-  <footer class="site">
-    <div class="wrap">
-      <span>© 2026 Lunvel. All rights reserved.</span>
-      <nav aria-label="Footer">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
-      </nav>
-    </div>
+  <footer class="wrap">
+    <span>© 2026 Lunvel</span>
+    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
   </footer>
 </body>
 </html>
