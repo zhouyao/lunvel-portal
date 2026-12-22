@@ -11,6 +11,8 @@ Run `python3 -m http.server 8080 --bind 127.0.0.1` from this folder. Open `http:
 - `player.js` keeps the scene mappings in sync with the app’s SoundscapeCategory. Check all seven lists after changing the catalog. Switching tracks or closing the list should silence the previous clip.
 - Check the distance, piano overlay and ten-second timer at `#demo`. These are browser approximations of the iOS controls. The website never asks for microphone access. Check keyboard navigation and reduced motion in both languages.
 
+When changing `styles.css`, `player.js` or `mark.svg`, refresh the corresponding `?v=` value in both languages using the first ten characters of the file’s SHA-256 digest. This keeps returning visitors from loading an earlier asset with new HTML.
+
 ## Pages
 
 - `/` — landing page (`index.html`)
