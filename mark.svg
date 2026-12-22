@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <g fill="none" stroke="#b9e7dc" stroke-width="1.25">
-    <ellipse id="orbit" cx="20" cy="20" rx="17" ry="13" transform="rotate(30 20 20)"/>
-    <use href="#orbit" transform="rotate(45 20 20)" opacity=".9"/>
-    <use href="#orbit" transform="rotate(90 20 20)" opacity=".65"/>
-    <use href="#orbit" transform="rotate(135 20 20)" opacity=".8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#090909"/>
+  <g id="lunvel" transform="translate(1 0)" fill="#f7f7f7">
+    <path d="M16 16V50A34 34 0 0 0 84 50C67 79 31 66 31 33V16Z"/>
+    <path d="M38 16V33C38 58 61 68 75 51C64 54 53 49 53 32V16Z"/>
+    <circle cx="73" cy="27" r="11"/>
   </g>
 </svg>

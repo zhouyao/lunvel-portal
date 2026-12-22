@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy — Lunvel</title>
   <meta name="description" content="How Lunvel handles your recordings, listening preferences and device permissions.">
-  <meta name="theme-color" content="#090e12">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="alternate" hreflang="en" href="privacy.html">
@@ -13,31 +13,42 @@
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt="">LUNVEL</a>
-    <nav aria-label="Main"><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav>
-    <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh/privacy.html">中文</a>
+    <a class="brand" href="index.html"><img src="art/wordmark.svg" alt="Lunvel" width="140" height="24"></a>
+    <nav aria-label="Main">
+      <a href="index.html#scenes">Soundscapes</a>
+      <a href="index.html#demo">Demos</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh/privacy.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg>中文</a>
   </header>
   <main class="wrap">
     <article>
       <h1>Privacy policy</h1>
-      <p class="meta">Updated December 21, 2026</p>
-      <p>Lunvel works without an account. It processes recordings and listening data on your device. Lunvel does not send your recordings or listening data to us or to advertisers. The app uses no third-party analytics or tracking tools.</p>
+      <p class="meta">Updated December 22, 2026</p>
+      <p>Lunvel works without an account. Recording and audio analysis happen on your device. iCloud sync is off by default. Lunvel does not send your recordings or listening data to us or to advertisers. The app uses no third-party analytics or tracking tools.</p>
       <h2>Audio and device access</h2>
       <p>Lunvel asks for microphone access when you choose to record. You can listen to built-in sounds without granting access. Importing a file saves a local audio copy. The app analyzes audio locally to draw a waveform, classify the sound and blend it into playback.</p>
       <p>Recordings and imported audio copies are stored in the app container and their folder is excluded from device backups. Audio names, favorites and sound profiles are stored with preferences. iOS may back up preferences and listening history according to your device settings.</p>
       <p>By default, iOS verifies your identity before you open personal sounds. Lunvel receives the result of verification and cannot access your passcode, face or fingerprint. Turning off Lock my sounds allows anyone using your unlocked device to access recordings.</p>
+      <h2>Optional iCloud sync and export</h2>
+      <p>If you enable and confirm Sync sounds with iCloud, Lunvel stores existing and new recordings, names, dates, durations, sound profiles and favorites in your private iCloud database. They sync to other devices with sync enabled on the same Apple Account. This feature does not sync listening history, timer settings or authentication preferences.</p>
+      <p>Deleting a recording while sync is on also deletes it from iCloud and other synced devices. A record ID and deletion marker remain in iCloud to propagate the deletion. Turning off sync or deleting the app leaves existing iCloud copies in place. If you delete a recording locally with sync off, it may download again when you turn sync back on. You manage exported copies separately.</p>
       <h2>Playback, reminders and retention</h2>
       <p>Lunvel stores playback preferences, favorites, listening totals and up to 20 recent sessions, including dates, duration, sound selections and any feedback you give. These help restore playback and personalize sound choices. Older sessions are replaced as new sessions are saved. iOS may display playback controls and remaining time on the Lock Screen.</p>
       <p>Optional bedtime reminders are local notifications scheduled by iOS. Turn off the reminder in Lunvel to cancel it. You can revoke microphone or notification access at any time in iOS Settings.</p>
       <h2>Deleting your data</h2>
-      <p>Open My sounds, tap the pencil and use the trash icon to delete a recording, its name and its sound profile. This leaves any original file outside Lunvel intact. Session history may retain a local reference to the deleted sound. Use Delete App in iOS to remove the remaining local app data. Offload App keeps that data. Existing device backups are managed separately through your backup settings.</p>
+      <p>Open My sounds, tap the pencil and confirm Delete recording to remove a recording, its name and its sound profile. This leaves any original file outside Lunvel intact. Session history may retain a local reference to the deleted sound. Use Delete App in iOS to remove the remaining local app data. Offload App keeps that data. Existing device backups are managed separately through your backup settings.</p>
       <h2>Support and questions</h2>
-      <p>When you choose to email <a href="mailto:zhouyaosh@gmail.com">zhouyaosh@gmail.com</a>, we receive the address and information you send to handle your request. You can use the same address to ask us to delete support correspondence. Please do not send recordings. The website is hosted on GitHub Pages and is subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy practices</a>.</p>
+      <p>When you choose to email <a href="mailto:zhouyaosh@gmail.com">zhouyaosh@gmail.com</a>, we receive the address and information you send to handle your request. You can use the same address to ask us to delete support correspondence. Please do not send recordings. The website previews and demos use sample audio without accessing your microphone or recordings in the app. The website is hosted on GitHub Pages and is subject to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy practices</a>.</p>
     </article>
   </main>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
-    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
+    <nav aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+    </nav>
   </footer>
 </body>
 </html>

@@ -1,0 +1,273 @@
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const zh = document.documentElement.lang === 'zh-Hans';
+const local = (en, cn) => zh ? cn : en;
+const prefix = zh ? '../' : '';
+const library = $('#library');
+const studio = $('.studio');
+const demo = $('.studio .play');
+const slider = $('.stage input');
+const layer = $('.layer');
+const count = $('.count');
+const sample = $('.sample .play');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+const scenes = {
+  sleep: ['coast', 'moon', 'choir', 'snow', 'mist', 'boat', 'pines', 'tokyo'],
+  reading: ['velvet', 'bamboo', 'timber', 'cabin', 'strings', 'mist'],
+  focus: ['pines', 'fan', 'snow', 'mountain', 'drift', 'tokyo'],
+  commute: ['train', 'drift', 'strings', 'dunes', 'fan', 'velvet'],
+  rain: ['tokyo', 'courtyard'],
+  nap: ['mist', 'boat', 'harp', 'pines', 'snow', 'choir'],
+  home: ['cabin', 'velvet', 'courtyard', 'harp', 'strings', 'bamboo']
+};
+const titles = {
+  coast: local('Moonlit tide', '月下潮汐'), moon: local('Deep space', '无边深空'),
+  choir: local('Wordless choir', '无词和声'), snow: local('First snow', '初雪'),
+  mist: local('Mist', '薄雾'), boat: local('Lake boat', '湖心小舟'),
+  pines: local('Pines', '松间'), tokyo: local('Window rain', '雨落窗前'),
+  velvet: local('Velvet', '天鹅绒'), bamboo: local('Bamboo', '竹影'),
+  timber: local('Timber', '原木'), cabin: local('Forest cabin', '森林木屋'),
+  strings: local('Strings', '长弦'), fan: local('Fan breeze', '老风扇'),
+  mountain: local('Mountain', '远山'), drift: local('Drift', '悬浮'),
+  train: local('Night train', '深夜列车'), dunes: local('Dunes', '风过沙丘'),
+  courtyard: local('Under the eaves', '檐下听水'), harp: local('Moon harp', '月光竖琴')
+};
+
+// Peak envelope of the 20-second coast excerpt.
+const peaks = [8,17,18,18,18,21,19,24,17,19,17,18,19,17,15,15,23,15,16,12,13,14,10,18,15,17,16,20,19,23,17,27,16,19,16,15,12,6,4,2];
+const bars = peaks.map(peak => {
+  const bar = document.createElement('i');
+  bar.style.height = Math.max(3, (peak - 10) * 1.6) + 'px';
+  $('.wave').append(bar);
+  return bar;
+});
+const clock = seconds => '0:' + String(Math.max(0, Math.ceil(seconds))).padStart(2, '0');
+
+function paint(button, playing, remaining = 20) {
+  button.classList.toggle('active', playing);
+  const label = playing ? local('Pause', '暂停') : button.dataset.label;
+  if (button.dataset.sound) {
+    button.setAttribute('aria-label', label + ' ' + titles[button.dataset.sound]);
+    button.querySelector('time').textContent = clock(remaining);
+  } else {
+    const text = button.querySelector('span');
+    if (text.textContent !== label) text.textContent = label;
+    if (button === sample) {
+      $('.track time').textContent = clock(remaining);
+      bars.forEach((bar, i) => bar.classList.toggle('lit', i < (20 - remaining) * 2));
+    }
+  }
+}
+
+// A single listening session owns both audio and animation. Discard late
+// downloads when the listener changes scene or closes the sheet.
+let audio, session;
+
+function stopAudio() {
+  if (!session) return;
+  const old = session;
+  session = null;
+  old.request.abort();
+  cancelAnimationFrame(old.frame);
+  for (const voice of old.voices) voice.stop();
+  old.output?.disconnect();
+  old.analyser?.disconnect();
+  $('.shape').style.removeProperty('scale');
+  paint(old.button, false);
+  studio.style.removeProperty('--strength');
+  count.textContent = '0:10';
+  if (audio?.state === 'running') audio.suspend();
+}
+
+async function loadClip(id, signal) {
+  const response = await fetch(prefix + 'sounds/' + id + '.mp3', { signal });
+  if (!response.ok) throw new Error('Clip unavailable');
+  return audio.decodeAudioData(await response.arrayBuffer());
+}
+
+function updateDistance() {
+  const near = slider.valueAsNumber / 100;
+  studio.style.setProperty('--near', slider.value + '%');
+  studio.style.setProperty('--size', .54 + near * .54);
+  if (session?.mode !== 'distance') return;
+  session.filter.frequency.setTargetAtTime(380 * Math.pow(42, near), audio.currentTime, .06);
+  session.output.gain.setTargetAtTime(.36 + near * .64, audio.currentTime, .06);
+}
+slider.addEventListener('input', updateDistance);
+
+function tick() {
+  const s = session;
+  const remaining = Math.max(0, s.end - audio.currentTime);
+  if (Math.ceil(remaining * 2) !== s.lastTick) {
+    paint(s.button, true, remaining);
+    s.lastTick = Math.ceil(remaining * 2);
+  }
+  if (s.mode === 'timer') {
+    if (count.textContent !== clock(remaining)) count.textContent = clock(remaining);
+    studio.style.setProperty('--strength', Math.min(1, .15 + remaining / 5));
+  }
+  if (s.button === demo && !reducedMotion.matches) {
+    s.analyser.getByteTimeDomainData(s.samples);
+    let peak = 0;
+    for (const byte of s.samples) peak = Math.max(peak, Math.abs(byte - 128));
+    $('.shape').style.scale = 1 + Math.min(.12, peak / 160);
+  }
+  s.frame = requestAnimationFrame(tick);
+}
+
+async function toggle(button, sound) {
+  $('.error')?.remove();
+  if (session?.button === button && !session.end) {
+    stopAudio();
+    return;
+  }
+  if (session?.button === button && !session.paused) {
+    session.paused = true;
+    cancelAnimationFrame(session.frame);
+    audio.suspend();
+    paint(button, false, session.end - audio.currentTime);
+    return;
+  }
+  if (session?.button === button && session.paused) {
+    session.paused = false;
+    audio.resume();
+    session.lastTick = null;
+    tick();
+    return;
+  }
+  stopAudio();
+  const mode = button === demo ? studio.dataset.mode : 'preview';
+  const s = { button, mode, request: new AbortController(), voices: [] };
+  session = s;
+  paint(button, true);
+  try {
+    audio ??= new AudioContext();
+    s.output = audio.createGain();
+    s.filter = audio.createBiquadFilter();
+    s.filter.frequency.value = audio.sampleRate / 2;
+    s.analyser = audio.createAnalyser();
+    s.samples = new Uint8Array(s.analyser.fftSize);
+    s.filter.connect(s.output).connect(s.analyser).connect(audio.destination);
+    const ids = mode === 'mix' ? ['tokyo', 'velvet'] : [sound];
+    const [, ...clips] = await Promise.all([audio.resume(), ...ids.map(id => loadClip(id, s.request.signal))]);
+    if (s !== session) return;
+    const start = audio.currentTime;
+    s.end = start + (mode === 'timer' ? 10 : 20);
+    if (mode === 'distance') updateDistance();
+    if (mode === 'timer') {
+      s.output.gain.setValueAtTime(1, start + 5);
+      s.output.gain.linearRampToValueAtTime(0, s.end);
+    }
+    clips.forEach((buffer, index) => {
+      const source = audio.createBufferSource();
+      source.buffer = buffer;
+      if (index === 1) {
+        s.piano = audio.createGain();
+        s.piano.gain.value = layer.ariaPressed === 'true' ? .9 : 0;
+        source.connect(s.piano).connect(s.filter);
+      } else {
+        source.connect(s.filter);
+        source.onended = () => { if (session === s) stopAudio(); };
+      }
+      source.start(start, 0, s.end - start);
+      s.voices.push(source);
+    });
+    tick();
+  } catch (err) {
+    if (session !== s) return;
+    stopAudio();
+    const message = document.createElement('p');
+    message.className = 'error';
+    message.role = 'alert';
+    message.textContent = local('Could not play this preview. Please try again.', '试听加载失败，请重试。');
+    if (button === sample || button === demo) button.parentElement.after(message);
+    else button.after(message);
+  }
+}
+sample.onclick = () => toggle(sample, 'coast');
+demo.onclick = () => toggle(demo, 'coast');
+window.addEventListener('pagehide', stopAudio);
+
+const gallery = $('.gallery');
+const [previous, next] = document.querySelectorAll('.arrows button');
+function arrows() {
+  previous.disabled = gallery.scrollLeft < 2;
+  next.disabled = gallery.scrollWidth - gallery.scrollLeft - gallery.clientWidth < 2;
+}
+new ResizeObserver(arrows).observe(gallery);
+gallery.onscroll = arrows;
+function scrollCards(direction) {
+  const step = gallery.children[1].offsetLeft - gallery.children[0].offsetLeft;
+  gallery.scrollBy({ left: step * 2 * direction, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+previous.onclick = () => scrollCards(-1);
+next.onclick = () => scrollCards(1);
+
+for (const card of gallery.children) {
+  card.onclick = () => {
+    stopAudio();
+    $('#library-title').textContent = card.innerText;
+    $('.tracks').replaceChildren();
+    for (const sound of scenes[card.dataset.scene]) {
+      const row = document.createElement('button');
+      row.dataset.sound = sound;
+      row.dataset.label = local('Play', '播放');
+      row.innerHTML = `<img alt="" width="36" height="36" src="${prefix}sounds/${sound}.svg">
+        <span>${titles[sound]}</span><time></time><span class="toggle" aria-hidden="true"></span>`;
+      paint(row, false);
+      row.onclick = () => toggle(row, sound);
+      $('.tracks').append(row);
+    }
+    library.showModal();
+    library.scrollTop = 0;
+  };
+}
+library.onclose = stopAudio;
+
+for (const option of document.querySelectorAll('.choices button')) {
+  option.onclick = () => {
+    const mode = option.dataset.mode;
+    if (studio.dataset.mode === mode) return;
+    stopAudio();
+    $('.choices [aria-pressed=true]').ariaPressed = 'false';
+    option.ariaPressed = 'true';
+    studio.dataset.mode = mode;
+    for (const p of document.querySelectorAll('.instructions p')) p.hidden = p.id !== mode;
+    $('.scale').hidden = slider.hidden = mode !== 'distance';
+    count.hidden = mode !== 'timer';
+    layer.hidden = mode !== 'mix';
+    $('.shape').src = prefix + (mode === 'mix' ? 'art/tokyo.svg' : 'art/coast.svg');
+    studio.style.removeProperty('--size');
+    if (mode === 'distance') updateDistance();
+    demo.dataset.label = {
+      distance: local('Play tide', '播放潮声'),
+      mix: local('Play rain', '播放雨声'),
+      timer: local('Start 10s demo', '开始 10 秒演示')
+    }[mode];
+    paint(demo, false);
+  };
+}
+layer.onclick = () => {
+  const on = layer.ariaPressed !== 'true';
+  layer.ariaPressed = String(on);
+  layer.textContent = on ? local('Remove piano', '移除琴声') : local('Add piano', '加入琴声');
+  if (session?.piano) session.piano.gain.setTargetAtTime(on ? .9 : 0, audio.currentTime, .12);
+  else if (on && session?.button !== demo) demo.click();
+};
+$('.watch').onclick = () => {
+  stopAudio();
+  $('#film').showModal();
+  $('video').currentTime = 0;
+  if (!reducedMotion.matches) $('video').play().catch(() => {});
+};
+$('#film').onclose = () => $('video').pause();
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  };
+}

@@ -3,53 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lunvel — Sounds for sleep on iPhone</title>
-  <meta name="description" content="Blend a voice, a melody or a sound from home with a quiet soundscape. Make a familiar sound part of your night with Lunvel for iPhone.">
-  <meta name="theme-color" content="#090e12">
+  <title>Lunvel — A sound for every moment</title>
+  <meta name="description" content="Listen to 20 sounds for sleep, reading and focus. Try moving a sound closer or layering a melody over rain, then make it yours in Lunvel for iPhone.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>.sample, .arrows, #demo, header nav a:nth-child(2) { display:none } .card { pointer-events:none }</style></noscript>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-Hans" href="zh/index.html">
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt="">LUNVEL</a>
-    <nav aria-label="Main"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-    <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh/index.html">中文</a>
+    <a class="brand" href="index.html"><img src="art/wordmark.svg" alt="Lunvel" width="140" height="24"></a>
+    <nav aria-label="Main">
+      <a href="#scenes">Soundscapes</a>
+      <a href="#demo">Demos</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg>中文</a>
   </header>
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow">Sounds for sleep &nbsp; / &nbsp; iPhone</p>
-        <h1>Take a familiar<br>sound into<br><em>your dreams.</em></h1>
-        <p class="lead">A voice you miss. Rain against your window. A few notes on an old piano. Layer a recording you love over a quiet soundscape and let it fade with you.</p>
-        <a class="button" href="support.html">How to use Lunvel <span aria-hidden="true">↗</span></a>
+        <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>Soundscapes for iPhone</p>
+        <h1>A sound for<br>every moment.</h1>
+        <p class="lead">Read to the sound of rain. Fall asleep to the tide.<br> Weave in a voice you miss.</p>
+        <div class="sample">
+          <button class="play" data-label="Listen now"><span>Listen now</span></button>
+          <div class="track">
+            <div class="wave" aria-hidden="true"></div>
+            <div>Moonlit tide <time>0:20</time></div>
+          </div>
+        </div>
       </div>
-      <div class="art" aria-hidden="true"><canvas id="portrait" width="1080" height="1080"></canvas></div>
+      <img class="tide" src="art/tide.svg" width="880" height="620" alt="" fetchpriority="high">
     </section>
-    <section class="features" aria-label="Listening with Lunvel">
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12q3-4 7 0t7 0 7 0 6 0M3 18q3-4 7 0t7 0 7 0 6 0M3 24q3-4 7 0t7 0 7 0 6 0"/></svg>
-        <h2>Find a sound</h2>
-        <p>Start with a moonlit tide, wind in the pines or a quiet train. Bring the details closer or let them drift into the distance.</p>
+    <section id="scenes">
+      <div class="section-title">
+        <h2>Soundscapes</h2>
+        <div class="arrows">
+          <button class="round" aria-label="Previous scenes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="round" aria-label="Next scenes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
       </div>
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6m4-11v16m4-13v10m4-17v24m4-19v14m4-12v10m4-7v4"/></svg>
-        <h2>Add a memory</h2>
-        <p>Record up to a minute or import a clip. Its rises and pauses shape a softly colored portrait. Your recordings stay on your iPhone.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 20A12 12 0 0 1 12 5a12 12 0 1 0 15 15Z"/><path d="M22 4v8m-4-4h8"/></svg>
-        <h2>Settle in</h2>
-        <p>Set a sleep timer and put your phone down. The controls disappear, the screen can turn black and the sound gently fades before the timer ends.</p>
+      <div class="gallery">
+        <button class="card" data-scene="sleep" aria-haspopup="dialog">
+          <span class="cover"><img src="art/sleep.svg" alt="" width="144" height="192"></span>
+          <span>Sleep</span>
+        </button>
+        <button class="card" data-scene="reading" aria-haspopup="dialog">
+          <span class="cover"><img src="art/reading.svg" alt="" width="144" height="192"></span>
+          <span>Reading</span>
+        </button>
+        <button class="card" data-scene="focus" aria-haspopup="dialog">
+          <span class="cover"><img src="art/focus.svg" alt="" width="144" height="192"></span>
+          <span>Focus</span>
+        </button>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="art/commute.svg" alt="" width="144" height="192"></span>
+          <span>Commute</span>
+        </button>
+        <button class="card" data-scene="rain" aria-haspopup="dialog">
+          <span class="cover"><img src="art/rain.svg" alt="" width="144" height="192"></span>
+          <span>Rainy Day</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="art/nap.svg" alt="" width="144" height="192"></span>
+          <span>Nap</span>
+        </button>
+        <button class="card" data-scene="home" aria-haspopup="dialog">
+          <span class="cover"><img src="art/home.svg" alt="" width="144" height="192"></span>
+          <span>Missing Home</span>
+        </button>
       </div>
     </section>
-    <aside>Works offline. No account required. <a href="privacy.html">Your privacy <span aria-hidden="true">→</span></a></aside>
-    <script src="portrait.js"></script>
+    <section id="demo">
+      <div class="guide">
+        <p class="eyebrow">Interactive demos</p>
+        <h2>Try it for yourself</h2>
+        <div class="choices" role="group" aria-label="Choose a demo">
+          <button data-mode="distance" aria-pressed="true">Distance</button>
+          <button data-mode="mix" aria-pressed="false">My sounds</button>
+          <button data-mode="timer" aria-pressed="false">Timer</button>
+        </div>
+        <div class="instructions" aria-live="polite">
+          <p id="distance">Play the tide, then drag the waves down to bring them closer. Drag up to let the details slip into the distance.</p>
+          <p id="mix" hidden>Play the rain and add a few notes of piano. In Lunvel, record or import up to a minute of your own audio to layer over any sound.</p>
+          <p id="timer" hidden>Hear the tide fade away in ten seconds. In Lunvel, set the timer on the player bar or in the top right of the full player.</p>
+        </div>
+        <button class="watch" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3.5 20 12 4 20.5Z"/></svg>Watch the iPhone player</button>
+      </div>
+      <div class="studio" data-mode="distance">
+        <div class="stage">
+          <img class="shape" loading="lazy" alt="" width="280" height="280" src="art/coast.svg">
+          <input type="range" min="0" max="100" value="55" aria-label="Sound proximity" aria-describedby="distance">
+          <div class="scale" aria-hidden="true"><span>Farther</span><i></i>Closer</div>
+          <output class="count" aria-live="off" hidden>0:10</output>
+        </div>
+        <div class="tools">
+          <button class="play" data-label="Play tide"><span>Play tide</span></button>
+          <button class="layer" aria-pressed="false" hidden>Add piano</button>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <h2>Keep listening offline</h2>
+      <p>Lunvel runs on iPhone with iOS 17 or later. Listen without an account, even offline. Your recordings stay on your device unless you choose to sync with iCloud or export them.</p>
+      <a href="support.html">Explore the listening guide<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </aside>
+    <noscript><p><a href="sounds/coast.mp3">Listen to Moonlit tide</a> · Enable JavaScript for interactive demos.</p></noscript>
   </main>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="dialog-top">
+      <h2 id="library-title"></h2>
+      <form method="dialog"><button class="round" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+    </div>
+    <div class="tracks"></div>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="dialog-top">
+      <h2 id="film-title">Player gestures</h2>
+      <form method="dialog"><button class="round" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+    </div>
+    <video controls playsinline muted preload="none" src="art/player.mp4"></video>
+    <p>Swipe up on the player bar to expand it. Drag the artwork up for farther, down for closer or sideways to switch sounds. Tap the top left arrow to minimize.</p>
+  </dialog>
+  <script src="player.js"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
-    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
+    <nav aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+    </nav>
   </footer>
 </body>
 </html>

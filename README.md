@@ -1,6 +1,15 @@
 # Lunvel Portal
 
-Static support and legal pages for the Lunvel iOS app, served with GitHub Pages.
+Bilingual product site for Lunvel on iPhone. Hosted on GitHub Pages with no build step or third-party runtime dependencies.
+
+## Preview and maintain
+
+Run `python3 -m http.server 8080 --bind 127.0.0.1` from this folder. Open `http://127.0.0.1:8080/` and `http://127.0.0.1:8080/zh/`. Clips use Fetch and Web Audio, so open the HTTP server instead of a file URL.
+
+- `art/` contains the Lunvel wordmark, scene covers, player graphics and silent iPhone walkthrough. The hero and portrait Sleep cover adapt the app’s wide Sleep illustration.
+- `sounds/` contains 20 miniatures and 20-second stereo MP3 excerpts from the app’s synthesized background and detail stems. Each preview starts four seconds in, mixes the two stems at 1 to 0.8, targets −23 LUFS and fades out. Only requested clips load.
+- `player.js` keeps the scene mappings in sync with the app’s SoundscapeCategory. Check all seven lists after changing the catalog. Switching tracks or closing the list should silence the previous clip.
+- Check the distance, piano overlay and ten-second timer at `#demo`. These are browser approximations of the iOS controls. The website never asks for microphone access. Check keyboard navigation and reduced motion in both languages.
 
 ## Pages
 

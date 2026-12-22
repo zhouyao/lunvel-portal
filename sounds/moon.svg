@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 144 144">
+  <g transform="rotate(-28 72 72)">
+  <path d="M8 72C8 57 43 53 72 53C109 53 136 59 136 72" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M72 29A43 43 0 1 0 114 81C103 111 47 109 42 69C40 50 51 36 72 29Z" fill="#F3F3F3" fill-rule="evenodd"/>
+  <path d="M72 29A43 43 0 0 1 114 81" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M8 72C8 95 136 98 136 72" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.98"/>
+  </g>
+</svg>

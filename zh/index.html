@@ -3,53 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lunvel — 把喜欢的声音，带进梦里</title>
-  <meta name="description" content="把熟悉的人声、旋律或家里的声音，轻轻融入一片安静的声景。用 iPhone 上的 Lunvel，听着喜欢的声音入睡。">
-  <meta name="theme-color" content="#090e12">
+  <title>Lunvel — 每个此刻，都有声音相伴</title>
+  <meta name="description" content="试听 Lunvel 的 20 种声音，陪你入睡、阅读和专注。拖动图形改变声音远近，试着在雨声里加入一段琴声。">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
+  <noscript><style>.sample, .arrows, #demo, header nav a:nth-child(2) { display:none } .card { pointer-events:none }</style></noscript>
   <link rel="alternate" hreflang="en" href="../index.html">
   <link rel="alternate" hreflang="zh-Hans" href="index.html">
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="index.html"><img src="../mark.svg" width="36" height="36" alt="">LUNVEL</a>
-    <nav aria-label="主导航"><a href="support.html">帮助</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a></nav>
-    <a class="language" lang="en" hreflang="en" href="../index.html">English</a>
+    <a class="brand" href="index.html"><img src="../art/wordmark.svg" alt="Lunvel" width="140" height="24"></a>
+    <nav aria-label="主导航">
+      <a href="#scenes">声景</a>
+      <a href="#demo">功能演示</a>
+      <a href="support.html">帮助</a>
+    </nav>
+    <a class="language" lang="en" hreflang="en" href="../index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg>English</a>
   </header>
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow">陪伴助眠 &nbsp; / &nbsp; iPhone</p>
-        <h1>把喜欢的声音，<br><em>带进梦里。</em></h1>
-        <p class="lead">想念的人说过的一句话，落在自家窗前的雨，旧钢琴上的几个音。把它们放进一片安静的背景声里，陪你慢慢入睡。</p>
-        <a class="button" href="support.html">如何使用 Lunvel <span aria-hidden="true">↗</span></a>
+        <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>iPhone 声景应用</p>
+        <h1>每个此刻，<br>都有声音相伴。</h1>
+        <p class="lead">听着雨读书，枕着潮声入睡。<br>也可以把想念的声音，轻轻放进来。</p>
+        <div class="sample">
+          <button class="play" data-label="立即试听"><span>立即试听</span></button>
+          <div class="track">
+            <div class="wave" aria-hidden="true"></div>
+            <div>月下潮汐 <time>0:20</time></div>
+          </div>
+        </div>
       </div>
-      <div class="art" aria-hidden="true"><canvas id="portrait" width="1080" height="1080"></canvas></div>
+      <img class="tide" src="../art/tide.svg" width="880" height="620" alt="" fetchpriority="high">
     </section>
-    <section class="features" aria-label="用 Lunvel 聆听">
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12q3-4 7 0t7 0 7 0 6 0M3 18q3-4 7 0t7 0 7 0 6 0M3 24q3-4 7 0t7 0 7 0 6 0"/></svg>
-        <h2>选一片声景</h2>
-        <p>听月下的潮汐、松间的风，或一列驶过深夜的火车。让声音靠近一点，或慢慢退到远处。</p>
+    <section id="scenes">
+      <div class="section-title">
+        <h2>声景</h2>
+        <div class="arrows">
+          <button class="round" aria-label="上一组声景"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="round" aria-label="下一组声景"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
       </div>
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6m4-11v16m4-13v10m4-17v24m4-19v14m4-12v10m4-7v4"/></svg>
-        <h2>留一段记忆</h2>
-        <p>录下最长一分钟的声音，或导入一段音频。声音的起伏与停顿，会画出属于它的线条和颜色。录音留在你的 iPhone 上。</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 20A12 12 0 0 1 12 5a12 12 0 1 0 15 15Z"/><path d="M22 4v8m-4-4h8"/></svg>
-        <h2>安心放下</h2>
-        <p>设好定时，放下手机。控件会慢慢隐去，屏幕也可以变黑。临近结束时，声音会轻轻淡出。</p>
+      <div class="gallery">
+        <button class="card" data-scene="sleep" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/sleep.svg" alt="" width="144" height="192"></span>
+          <span>睡眠</span>
+        </button>
+        <button class="card" data-scene="reading" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/reading.svg" alt="" width="144" height="192"></span>
+          <span>阅读</span>
+        </button>
+        <button class="card" data-scene="focus" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/focus.svg" alt="" width="144" height="192"></span>
+          <span>专注</span>
+        </button>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
+          <span>通勤</span>
+        </button>
+        <button class="card" data-scene="rain" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/rain.svg" alt="" width="144" height="192"></span>
+          <span>雨天</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
+          <span>小憩</span>
+        </button>
+        <button class="card" data-scene="home" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/home.svg" alt="" width="144" height="192"></span>
+          <span>想家</span>
+        </button>
       </div>
     </section>
-    <aside>离线可用，无需注册。<a href="privacy.html">隐私政策 <span aria-hidden="true">→</span></a></aside>
-    <script src="../portrait.js"></script>
+    <section id="demo">
+      <div class="guide">
+        <p class="eyebrow">功能演示</p>
+        <h2>亲手试一试</h2>
+        <div class="choices" role="group" aria-label="选择演示">
+          <button data-mode="distance" aria-pressed="true">远近</button>
+          <button data-mode="mix" aria-pressed="false">留声</button>
+          <button data-mode="timer" aria-pressed="false">定时</button>
+        </div>
+        <div class="instructions" aria-live="polite">
+          <p id="distance">播放潮声，往下拖动波浪，让浪花靠近。往上拖，听着细节慢慢融进远处的海。</p>
+          <p id="mix" hidden>先听雨，再叠上一段示例琴声。在 App 里，你可以录制或导入最长一分钟的留声，和任何背景声一起听。</p>
+          <p id="timer" hidden>用十秒听完潮声渐弱的过程。在 App 里，轻点首页播放条或播放器右上角的定时按钮，选择想听的时长。</p>
+        </div>
+        <button class="watch" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3.5 20 12 4 20.5Z"/></svg>观看 App 操作录屏</button>
+      </div>
+      <div class="studio" data-mode="distance">
+        <div class="stage">
+          <img class="shape" loading="lazy" alt="" width="280" height="280" src="../art/coast.svg">
+          <input type="range" min="0" max="100" value="55" aria-label="声音靠近程度" aria-describedby="distance">
+          <div class="scale" aria-hidden="true"><span>远去</span><i></i>靠近</div>
+          <output class="count" aria-live="off" hidden>0:10</output>
+        </div>
+        <div class="tools">
+          <button class="play" data-label="播放潮声"><span>播放潮声</span></button>
+          <button class="layer" aria-pressed="false" hidden>加入琴声</button>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <h2>把声音留在身边</h2>
+      <p>Lunvel 支持 iOS 17 及以上版本的 iPhone，无需注册，离线也能听。留声默认保存在本机，你也可以开启 iCloud 同步或导出。</p>
+      <a href="support.html">查看使用指南<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </aside>
+    <noscript><p><a href="../sounds/coast.mp3">试听月下潮汐</a> · 开启 JavaScript 后可使用互动演示。</p></noscript>
   </main>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="dialog-top">
+      <h2 id="library-title"></h2>
+      <form method="dialog"><button class="round" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+    </div>
+    <div class="tracks"></div>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="dialog-top">
+      <h2 id="film-title">播放器手势</h2>
+      <form method="dialog"><button class="round" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+    </div>
+    <video controls playsinline muted preload="none" src="../art/player.mp4"></video>
+    <p>上滑播放条展开。上拖图形让声音远去，下拖让它靠近。左右滑动换声，点左上角箭头收起。</p>
+  </dialog>
+  <script src="../player.js"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
-    <nav aria-label="页脚"><a href="support.html">帮助</a><a href="privacy.html">隐私政策</a><a href="terms.html">使用条款</a></nav>
+    <nav aria-label="页脚">
+      <a href="support.html">帮助</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="terms.html">使用条款</a>
+    </nav>
   </footer>
 </body>
 </html>
