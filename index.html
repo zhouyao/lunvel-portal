@@ -7,17 +7,17 @@
   <meta name="description" content="Listen to 20 sounds for sleep, reading and focus. Try moving a sound closer or layering a melody over rain, then make it yours in Lunvel for iPhone.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="mark.svg?v=f5b87c6d30" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=981c21cebf">
-  <noscript><style>.sample, .arrows, #demo, header nav a:nth-child(2) { display:none } .card { pointer-events:none }</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=64ca159874">
+  <noscript><style>.sample, .arrows, #demo, .films button { display:none } .card { pointer-events:none }</style></noscript>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-Hans" href="zh/index.html">
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="index.html"><img src="art/wordmark.svg?v=f5b87c6d30" alt="Lunvel" width="140" height="24"></a>
+    <a class="brand" href="index.html"><img src="art/wordmark.svg?v=6dca6030b8" alt="Lunvel" width="140" height="24"></a>
     <nav aria-label="Main">
       <a href="#scenes">Soundscapes</a>
-      <a href="#demo">Demos</a>
+      <a href="#videos">Demos</a>
       <a href="support.html">Support</a>
     </nav>
     <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh/index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg>中文</a>
@@ -77,6 +77,82 @@
         </button>
       </div>
     </section>
+    <section id="videos" aria-labelledby="videos-title">
+      <div class="section-title">
+        <h2 id="videos-title">Lunvel in action</h2>
+        <div class="arrows">
+          <button class="round" aria-label="Previous videos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="round" aria-label="Next videos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
+      </div>
+      <div class="films">
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="videos/en-scenes.webp" src="videos/en-scenes.mp4"
+              aria-labelledby="scenes-title" aria-describedby="scenes-caption"></video>
+            <button class="start" aria-label="Play Pick a sound" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="Play Pick a sound"></button>
+            <h3 id="scenes-title">Pick a sound</h3>
+            <time datetime="PT11S">0:11</time>
+            <p id="scenes-caption">Open Sleep, choose Moonlit tide, then tap the player bar to expand it.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="videos/en-distance.webp" src="videos/en-distance.mp4"
+              aria-labelledby="distance-title" aria-describedby="distance-caption"></video>
+            <button class="start" aria-label="Play Move and switch" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="Play Move and switch"></button>
+            <h3 id="distance-title">Move and switch</h3>
+            <time datetime="PT11S">0:11</time>
+            <p id="distance-caption">Drag up to move the tide away, down to bring it closer. Swipe left for Strings.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="videos/en-mix.webp" src="videos/en-mix.mp4"
+              aria-labelledby="mix-title" aria-describedby="mix-caption"></video>
+            <button class="start" aria-label="Play Layer a recording" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="Play Layer a recording"></button>
+            <h3 id="mix-title">Layer a recording</h3>
+            <time datetime="PT12S">0:12</time>
+            <p id="mix-caption">Open My sounds and layer a sample piano recording over Window rain.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="videos/en-flow.webp" src="videos/en-flow.mp4"
+              aria-labelledby="flow-title" aria-describedby="flow-caption"></video>
+            <button class="start" aria-label="Play Change the flow" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="Play Change the flow"></button>
+            <h3 id="flow-title">Change the flow</h3>
+            <time datetime="PT15S">0:15</time>
+            <p id="flow-caption">Listen to Strings in Sway, then switch to Embrace.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="videos/en-timer.webp" src="videos/en-timer.mp4"
+              aria-labelledby="timer-title" aria-describedby="timer-caption"></video>
+            <button class="start" aria-label="Play Set a timer" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="Play Set a timer"></button>
+            <h3 id="timer-title">Set a timer</h3>
+            <time datetime="PT15S">0:15</time>
+            <p id="timer-caption">Set 15 minutes in the top right of the player, then add another 15 minutes.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
     <section id="demo">
       <div class="guide">
         <p class="eyebrow">Interactive demos</p>
@@ -91,7 +167,6 @@
           <p id="mix" hidden>Play the rain and add a few notes of piano. In Lunvel, record or import up to a minute of your own audio to layer over any sound.</p>
           <p id="timer" hidden>Hear the tide fade away in ten seconds. In Lunvel, set the timer on the player bar or in the top right of the full player.</p>
         </div>
-        <button class="watch" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 3.5 20 12 4 20.5Z"/></svg>Watch the iPhone player</button>
       </div>
       <div class="studio" data-mode="distance">
         <div class="stage">
@@ -120,15 +195,7 @@
     </div>
     <div class="tracks"></div>
   </dialog>
-  <dialog id="film" aria-labelledby="film-title">
-    <div class="dialog-top">
-      <h2 id="film-title">Player gestures</h2>
-      <form method="dialog"><button class="round" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
-    </div>
-    <video controls playsinline muted preload="none" src="art/player.mp4"></video>
-    <p>Swipe up on the player bar to expand it. Drag the artwork up for farther, down for closer or sideways to switch sounds. Tap the top left arrow to minimize.</p>
-  </dialog>
-  <script src="player.js?v=f2658341bc"></script>
+  <script src="player.js?v=66824d43e3"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="Footer">

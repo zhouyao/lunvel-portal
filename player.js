@@ -118,6 +118,7 @@ function tick() {
 }
 
 async function toggle(button, sound) {
+  pauseFilms();
   $('.error')?.remove();
   if (session?.button === button && !session.end) {
     stopAudio();
@@ -190,23 +191,29 @@ sample.onclick = () => toggle(sample, 'coast');
 demo.onclick = () => toggle(demo, 'coast');
 window.addEventListener('pagehide', stopAudio);
 
+function setupRail(rail) {
+  const [previous, next] = rail.parentElement.querySelectorAll('.arrows button');
+  function update() {
+    previous.disabled = rail.scrollLeft < 2;
+    next.disabled = rail.scrollWidth - rail.scrollLeft - rail.clientWidth < 2;
+  }
+  function move(direction) {
+    const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+    const count = rail.clientWidth > 2 * step ? 2 : 1;
+    rail.scrollBy({ left: step * count * direction, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+  new ResizeObserver(update).observe(rail);
+  rail.addEventListener('scroll', update);
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+}
 const gallery = $('.gallery');
-const [previous, next] = document.querySelectorAll('.arrows button');
-function arrows() {
-  previous.disabled = gallery.scrollLeft < 2;
-  next.disabled = gallery.scrollWidth - gallery.scrollLeft - gallery.clientWidth < 2;
-}
-new ResizeObserver(arrows).observe(gallery);
-gallery.onscroll = arrows;
-function scrollCards(direction) {
-  const step = gallery.children[1].offsetLeft - gallery.children[0].offsetLeft;
-  gallery.scrollBy({ left: step * 2 * direction, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-}
-previous.onclick = () => scrollCards(-1);
-next.onclick = () => scrollCards(1);
+setupRail(gallery);
+setupRail($('.films'));
 
 for (const card of gallery.children) {
   card.onclick = () => {
+    pauseFilms();
     stopAudio();
     $('#library-title').textContent = card.innerText;
     $('.tracks').replaceChildren();
@@ -256,13 +263,63 @@ layer.onclick = () => {
   if (session?.piano) session.piano.gain.setTargetAtTime(on ? .9 : 0, audio.currentTime, .12);
   else if (on && session?.button !== demo) demo.click();
 };
-$('.watch').onclick = () => {
-  stopAudio();
-  $('#film').showModal();
-  $('video').currentTime = 0;
-  if (!reducedMotion.matches) $('video').play().catch(() => {});
-};
-$('#film').onclose = () => $('video').pause();
+// Let the browser stream the selected recording and keep playback exclusive.
+const videos = document.querySelectorAll('.films video');
+const visibleFilms = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting && !document.fullscreenElement && !document.pictureInPictureElement) {
+      entry.target.pause();
+    }
+  }
+});
+function pauseFilms(except) {
+  for (const video of videos) if (video !== except) video.pause();
+}
+window.addEventListener('pagehide', () => pauseFilms());
+for (const video of videos) {
+  visibleFilms.observe(video);
+  const card = video.closest('figure');
+  const cover = card.querySelector('.start');
+  video.controls = false;
+  cover.hidden = false;
+  const control = card.querySelector('.toggle');
+  const title = card.querySelector('h3').textContent;
+  function showPlaying(playing) {
+    control.classList.toggle('active', playing);
+    control.setAttribute('aria-label', (playing ? local('Pause ', '暂停') : local('Play ', '播放')) + title);
+  }
+  function toggleClip() {
+    if (!video.paused) return video.pause();
+    stopAudio();
+    pauseFilms(video);
+    const box = card.getBoundingClientRect();
+    const rail = card.parentElement.getBoundingClientRect();
+    if (box.right > rail.right || box.left < rail.left) {
+      card.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'nearest', inline: 'nearest' });
+    }
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') {
+        cover.hidden = true;
+        video.controls = true;
+      }
+    });
+  }
+  video.onplay = () => {
+    stopAudio();
+    pauseFilms(video);
+    video.controls = true;
+    cover.hidden = true;
+    showPlaying(true);
+  };
+  video.onpause = () => showPlaying(false);
+  video.onended = () => {
+    video.controls = false;
+    cover.hidden = false;
+    showPlaying(false);
+    video.load();
+  };
+  cover.onclick = control.onclick = toggleClip;
+}
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.onclick = event => {
     if (event.target !== dialog) return;

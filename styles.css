@@ -21,13 +21,13 @@ button { padding: 0; font: inherit; background: none; border: 0; cursor: pointer
 ::selection { background: #35405a; color: white }
 .wrap { width: calc(100% - 2 * var(--gutter)); margin: auto }
 header, nav, footer, .language, .eyebrow, .section-title, .arrows, .sample, .play, .round,
-.dialog-top, .choices, .tools, .watch, aside a { display: flex; align-items: center }
+.dialog-top, .choices, .tools, aside a { display: flex; align-items: center }
 header { height: clamp(5rem, 7.5vw, 7rem); gap: 2.4rem }
 .brand { display: flex; align-items: center; min-height: 44px; margin-right: auto }
 .brand img { height: auto; width: clamp(7.2rem, 10vw, 9.4rem) }
 nav { gap: clamp(1.6rem, 3vw, 3.2rem) }
 nav a, .language { color: #bfbfbf; font-size: .94rem; padding-block: .75rem }
-nav a:hover, [aria-current], .language:hover, .watch:hover { color: #fff }
+nav a:hover, [aria-current], .language:hover { color: #fff }
 .language { gap: .55rem }
 .language::before { content:""; height: 1rem; margin-right: 1.7rem; border-left: 1px solid #414141 }
 .language svg { width: 1.15rem }
@@ -51,7 +51,7 @@ h1, h2 { font-weight: 400; line-height: 1.12; letter-spacing: -.02em }
 :lang(zh-Hans) .sample .play { min-width: 8.8rem }
 .play:hover { background: #dce4f8 }
 .play::before, .toggle::before { content: ""; width: .85rem; height: 1rem; background: currentColor; clip-path: polygon(4% 0, 100% 50%, 4% 100%) }
-.play.active::before, .active .toggle::before { clip-path: polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%) }
+.play.active::before, .active .toggle::before, .films .active::before { clip-path: polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%) }
 .track { width: 9.3rem; font-size: .78rem; color: #bfbfbf; line-height: 1.1 }
 .track time { float: right; color: #999; font-variant-numeric: tabular-nums }
 .wave { height: 28px; display: flex; justify-content: space-between; align-items: center; margin-bottom: .35rem }
@@ -59,8 +59,8 @@ h1, h2 { font-weight: 400; line-height: 1.12; letter-spacing: -.02em }
 .wave .lit { background: var(--ice) }
 
 /* Scene covers */
-#scenes, #demo, aside { border-top: 1px solid var(--line) }
-#scenes { padding: 2.6rem 0 5rem }
+#scenes, #videos, #demo, aside { border-top: 1px solid var(--line) }
+#scenes, #videos { padding: 2.6rem 0 5rem }
 .section-title, .dialog-top { justify-content: space-between; margin-bottom: 1.8rem }
 h2 { font-size: clamp(1.85rem, 2.65vw, 2.6rem) }
 :lang(zh-Hans) h2 { letter-spacing: .02em; font-weight: 400 }
@@ -68,8 +68,8 @@ h2 { font-size: clamp(1.85rem, 2.65vw, 2.6rem) }
 .round, .toggle { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid #434343; justify-content: center }
 .round:disabled { opacity: .38; cursor: default }
 .round:hover:enabled, .tracks button:hover .toggle, .choices button[aria-pressed=false]:hover, .layer:hover { background: #252525; border-color: #666 }
-.gallery { --gap: clamp(1.4rem, 2.4vw, 2.5rem); --count: 5; display: grid; grid-auto-flow: column; gap: var(--gap); grid-auto-columns: calc((100% + var(--gap)) / var(--count) - var(--gap)); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain }
-.gallery::-webkit-scrollbar { display: none }
+.gallery, .films { --gap: clamp(1.4rem, 2.4vw, 2.5rem); --count: 5; display: grid; grid-auto-flow: column; gap: var(--gap); grid-auto-columns: calc((100% + var(--gap)) / var(--count) - var(--gap)); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain }
+.gallery::-webkit-scrollbar, .films::-webkit-scrollbar { display: none }
 .card { scroll-snap-align: start; font-size: 1.125rem; color: #dadada; padding-bottom: .4em }
 .card:focus-visible { outline-offset: -2px; border-radius: 1rem }
 .cover { display: block; position: relative; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; margin-bottom: 1.1rem; transition: border-color .35s }
@@ -91,6 +91,29 @@ h2 { font-size: clamp(1.85rem, 2.65vw, 2.6rem) }
   95% { opacity: 0; box-shadow: 0 0 0 1.5rem transparent }
 }
 
+/* App recordings */
+.films { --count: 4; align-items: start }
+.films figure { scroll-snap-align: start; min-width: 0; margin: 0; padding: 4px }
+.screen { position: relative; background: black; border: 1px solid #363636; border-radius: 12% / 5.55%; overflow: hidden }
+.screen video { width: 100%; aspect-ratio: 720 / 1558; object-fit: contain }
+.screen:has(:focus-visible) { outline: 2px solid var(--ice); outline-offset: 2px }
+.films button { text-align: left }
+.films .start { touch-action: manipulation; position: absolute; inset: 0; width: 100%; height: 100% }
+.films .start:focus-visible { outline: none }
+.films figcaption { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; margin-top: 1rem }
+.films h3 { font-size: 1.06rem; font-weight: 500; line-height: 1.35; margin: 0 }
+.films time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .85rem }
+.films .toggle { color: black; background: #f6f6f6; width: 2.75rem; height: 2.75rem; border: 0 }
+.films figure:hover .toggle { background: #dce4f8 }
+.films figcaption p { grid-column: 1 / -1; color: var(--muted); font-size: .94rem; line-height: 1.6 }
+@media (max-width: 1160px) { .films { --count: 3 } }
+@media (max-width: 860px) { .films { --count: 2.5 } }
+@media (max-width: 740px) { .films { --count: 2 } }
+@media (max-width: 560px) {
+  .films { --gap: 1.2rem; --count: 1.37; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter) }
+}
+@media (max-width: 350px) { .films { --count: 1.2 } }
+
 /* Interactive studio */
 #demo { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; padding-block: 5rem }
 .guide h2 { margin: 1rem 0 2rem }
@@ -98,8 +121,7 @@ h2 { font-size: clamp(1.85rem, 2.65vw, 2.6rem) }
 .choices button, .layer { padding: .6rem 1.2rem; min-height: 44px; border-radius: 2rem; border: 1px solid #424242; color: #ccc }
 button[aria-pressed=true] { background: #f6f6f6; color: #000; border-color: transparent }
 .instructions { margin: 1.8rem 0 1rem; min-height: 5.1em; max-width: 29em }
-.watch, aside a { gap: .6rem; color: #ddd; min-height: 44px; width: fit-content }
-.watch svg { width: 1em }
+aside a { gap: .6rem; color: #ddd; min-height: 44px; width: fit-content }
 .studio { text-align: center; border: 1px solid var(--line); padding-block: 1.5rem 2.5rem; border-radius: 1.75rem }
 .stage { position: relative; width: 92%; margin: auto; height: clamp(16rem, 24vw, 23rem); display: grid; place-items: center }
 .shape { transition: scale .18s ease-out; width: 75%; height: 100%; object-fit: contain; pointer-events: none; position: absolute; transform: scale(var(--size, .88)); opacity: var(--strength, 1) }
@@ -117,7 +139,7 @@ aside p { margin: 1.6rem auto; max-width: 36em; text-wrap: pretty }
 aside a { margin: auto }
 aside a:hover { color: var(--ice) }
 
-/* Sound lists and walkthrough */
+/* Sound lists */
 html:has(dialog[open]) { overflow: hidden }
 dialog { background: #101010; color: inherit; padding: 0; border: 1px solid #333; border-radius: 1.5rem; width: min(29rem, 92vw); max-height: 90svh; overscroll-behavior: contain }
 dialog::backdrop { background: rgb(0 0 0 / .8) }
@@ -130,12 +152,6 @@ dialog::backdrop { background: rgb(0 0 0 / .8) }
 .toggle { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; flex-shrink: 0 }
 .toggle::before { width: .62rem; height: .72rem }
 .tracks .active { color: var(--ice) }
-#film p { color: #bbb; font-size: .9rem; padding: 1rem 1.5rem }
-#film { width: 25rem; max-width: 94vw }
-#film .dialog-top { gap: 2.5rem }
-video { width: 100%; height: min(65svh, 42rem); background: #000 }
-.error { text-align: center; color: #ddd; margin-top: 1rem }
-
 /* Support and policy documents */
 article { max-width: 46rem; margin: 4rem auto 7rem; font-size: 1.08rem; line-height: 1.85; color: #c2c2c2; overflow-wrap: anywhere }
 article h1 { font-size: clamp(2.4rem, 6vw, 4rem); color: white; margin-bottom: .75rem }
@@ -187,11 +203,11 @@ article a:hover { text-decoration-color: white }
   .tide { position: relative; width: min(116vw, 35rem); top: auto; right: auto; transform: none; margin: .5rem -15vw 0 }
   .gallery { --count: 2.25; --gap: 1.25rem; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter) }
   .section-title { margin-bottom: 1.3rem }
-  #scenes { padding: 1.6rem 0 2.8rem }
+  #scenes, #videos { padding: 1.6rem 0 2.8rem }
   .card { font-size: 1rem }
   .cover { border-radius: .75rem; margin-bottom: .85rem }
   .guide { text-align: center }
-  .choices, .watch { justify-content: center; margin: auto }
+  .choices { justify-content: center; margin: auto }
   .instructions { margin: 1.3rem auto .5rem }
   .tools .play, .layer { padding-inline: 1rem; font-size: .92rem }
   .studio { padding-block: .5rem 1.8rem }

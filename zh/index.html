@@ -7,17 +7,17 @@
   <meta name="description" content="试听 Lunvel 的 20 种声音，陪你入睡、阅读和专注。拖动图形改变声音远近，试着在雨声里加入一段琴声。">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="../mark.svg?v=f5b87c6d30" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=981c21cebf">
-  <noscript><style>.sample, .arrows, #demo, header nav a:nth-child(2) { display:none } .card { pointer-events:none }</style></noscript>
+  <link rel="stylesheet" href="../styles.css?v=64ca159874">
+  <noscript><style>.sample, .arrows, #demo, .films button { display:none } .card { pointer-events:none }</style></noscript>
   <link rel="alternate" hreflang="en" href="../index.html">
   <link rel="alternate" hreflang="zh-Hans" href="index.html">
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="index.html"><img src="../art/wordmark.svg?v=f5b87c6d30" alt="Lunvel" width="140" height="24"></a>
+    <a class="brand" href="index.html"><img src="../art/wordmark.svg?v=6dca6030b8" alt="Lunvel" width="140" height="24"></a>
     <nav aria-label="主导航">
       <a href="#scenes">声景</a>
-      <a href="#demo">功能演示</a>
+      <a href="#videos">功能演示</a>
       <a href="support.html">帮助</a>
     </nav>
     <a class="language" lang="en" hreflang="en" href="../index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg>English</a>
@@ -77,6 +77,82 @@
         </button>
       </div>
     </section>
+    <section id="videos" aria-labelledby="videos-title">
+      <div class="section-title">
+        <h2 id="videos-title">App 操作实录</h2>
+        <div class="arrows">
+          <button class="round" aria-label="上一组视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="round" aria-label="下一组视频"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
+      </div>
+      <div class="films">
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/zh-scenes.webp" src="../videos/zh-scenes.mp4"
+              aria-labelledby="scenes-title" aria-describedby="scenes-caption"></video>
+            <button class="start" aria-label="播放从声景开始" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放从声景开始"></button>
+            <h3 id="scenes-title">从声景开始</h3>
+            <time datetime="PT12S">0:12</time>
+            <p id="scenes-caption">打开「睡眠」，选择「月下潮汐」，轻点播放条展开播放器。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/zh-distance.webp" src="../videos/zh-distance.mp4"
+              aria-labelledby="distance-title" aria-describedby="distance-caption"></video>
+            <button class="start" aria-label="播放调远近与换声" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放调远近与换声"></button>
+            <h3 id="distance-title">调远近与换声</h3>
+            <time datetime="PT11S">0:11</time>
+            <p id="distance-caption">上拖让潮声远去，下拖让它靠近。向左滑动，换成「长弦」。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/zh-mix.webp" src="../videos/zh-mix.mp4"
+              aria-labelledby="mix-title" aria-describedby="mix-caption"></video>
+            <button class="start" aria-label="播放加入留声" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放加入留声"></button>
+            <h3 id="mix-title">加入留声</h3>
+            <time datetime="PT12S">0:12</time>
+            <p id="mix-caption">打开「留声」，让一段示例钢琴声和「雨落窗前」一起播放。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/zh-flow.webp" src="../videos/zh-flow.mp4"
+              aria-labelledby="flow-title" aria-describedby="flow-caption"></video>
+            <button class="start" aria-label="播放切换听感" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放切换听感"></button>
+            <h3 id="flow-title">切换听感</h3>
+            <time datetime="PT15S">0:15</time>
+            <p id="flow-caption">同一段弦乐，先听「摇曳」，再换成「环抱」。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/zh-timer.webp" src="../videos/zh-timer.mp4"
+              aria-labelledby="timer-title" aria-describedby="timer-caption"></video>
+            <button class="start" aria-label="播放设置定时" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放设置定时"></button>
+            <h3 id="timer-title">设置定时</h3>
+            <time datetime="PT15S">0:15</time>
+            <p id="timer-caption">在播放器右上角选 15 分钟，播放中再加 15 分钟。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
     <section id="demo">
       <div class="guide">
         <p class="eyebrow">功能演示</p>
@@ -91,7 +167,6 @@
           <p id="mix" hidden>先听雨，再叠上一段示例琴声。在 App 里，你可以录制或导入最长一分钟的留声，和任何背景声一起听。</p>
           <p id="timer" hidden>用十秒听完潮声渐弱的过程。在 App 里，轻点首页播放条或播放器右上角的定时按钮，选择想听的时长。</p>
         </div>
-        <button class="watch" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 3.5 20 12 4 20.5Z"/></svg>观看 App 操作录屏</button>
       </div>
       <div class="studio" data-mode="distance">
         <div class="stage">
@@ -120,15 +195,7 @@
     </div>
     <div class="tracks"></div>
   </dialog>
-  <dialog id="film" aria-labelledby="film-title">
-    <div class="dialog-top">
-      <h2 id="film-title">播放器手势</h2>
-      <form method="dialog"><button class="round" aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
-    </div>
-    <video controls playsinline muted preload="none" src="../art/player.mp4"></video>
-    <p>上滑播放条展开。上拖图形让声音远去，下拖让它靠近。左右滑动换声，点左上角箭头收起。</p>
-  </dialog>
-  <script src="../player.js?v=f2658341bc"></script>
+  <script src="../player.js?v=66824d43e3"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="页脚">
