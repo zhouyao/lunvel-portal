@@ -32,6 +32,8 @@ nav a:hover, [aria-current], .language:hover { color: #fff }
 .language::before { content:""; height: 1rem; margin-right: 1.7rem; border-left: 1px solid #414141 }
 .language svg { width: 1.15rem }
 footer { border-top: 1px solid var(--line); padding: 2.1rem 0; justify-content: space-between; color: #969696 }
+footer nav { flex-wrap: wrap; justify-content: center; row-gap: 0 }
+footer nav a { white-space: nowrap }
 footer, footer nav a { font-size: .86rem }
 
 /* Moonlit tide */
@@ -215,7 +217,7 @@ article a:hover { text-decoration-color: white }
   .count { font-size: 1.2rem; top: 5% }
   aside { padding-block: 4rem }
   footer { flex-direction: column-reverse; gap: 1rem }
-  footer nav { gap: 1rem }
+  footer nav { gap: 0 1rem }
   article { margin: 2.6rem auto 4rem; font-size: 1rem }
 }
 @media (max-width: 390px) {
