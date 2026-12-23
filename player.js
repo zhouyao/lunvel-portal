@@ -2,8 +2,9 @@
 
 const $ = selector => document.querySelector(selector);
 const zh = document.documentElement.lang === 'zh-Hans';
-const local = (en, cn) => zh ? cn : en;
-const prefix = zh ? '../' : '';
+const labels = JSON.parse($('#player-labels')?.textContent || '{}');
+const local = (en, cn) => zh ? cn : (labels[en] ?? en);
+const prefix = new URL('.', document.currentScript.src).href;
 const library = $('#library');
 const studio = $('.studio');
 const demo = $('.studio .play');
@@ -194,12 +195,12 @@ window.addEventListener('pagehide', stopAudio);
 function setupRail(rail) {
   const [previous, next] = rail.parentElement.querySelectorAll('.arrows button');
   function update() {
-    previous.disabled = rail.scrollLeft < 2;
-    next.disabled = rail.scrollWidth - rail.scrollLeft - rail.clientWidth < 2;
+    previous.disabled = Math.abs(rail.scrollLeft) < 2;
+    next.disabled = rail.scrollWidth - Math.abs(rail.scrollLeft) - rail.clientWidth < 2;
   }
   function move(direction) {
     const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-    const count = rail.clientWidth > 2 * step ? 2 : 1;
+    const count = rail.clientWidth > 2 * Math.abs(step) ? 2 : 1;
     rail.scrollBy({ left: step * count * direction, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   }
   new ResizeObserver(update).observe(rail);
@@ -286,7 +287,7 @@ for (const video of videos) {
   const title = card.querySelector('h3').textContent;
   function showPlaying(playing) {
     control.classList.toggle('active', playing);
-    control.setAttribute('aria-label', (playing ? local('Pause ', '暂停') : local('Play ', '播放')) + title);
+    control.setAttribute('aria-label', (playing ? local('Pause', '暂停') : local('Play', '播放')) + ' ' + title);
   }
   function toggleClip() {
     if (!video.paused) return video.pause();

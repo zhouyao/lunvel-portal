@@ -1,24 +1,25 @@
 # Lunvel Portal
 
-Bilingual product site for Lunvel on iPhone. Hosted on GitHub Pages with no build step or third-party runtime dependencies.
+Lunvel product site in nine languages. Hosted on GitHub Pages with no build step or third-party runtime dependencies.
 
 ## Preview and maintain
 
 Run `python3 -m http.server 8080 --bind 127.0.0.1` from this folder. Open `http://127.0.0.1:8080/` and `http://127.0.0.1:8080/zh/`. Clips use Fetch and Web Audio, so open the HTTP server instead of a file URL.
 
 - `art/` contains the Lunvel wordmark, scene covers, player graphics and illustrations. The hero and portrait Sleep cover adapt the app’s wide Sleep illustration.
-- `videos/` contains five localized iOS Simulator recordings per language for `#videos`. The 720 × 1558 H.264 clips use the app’s stereo mix, demo recordings only and WebP posters. Select a poster to play inline. Verify that the initial page loads no MP4 files and that starting a sound or another video pauses the previous clip.
+- `videos/` contains English and Simplified Chinese iOS Simulator recordings for `#videos`. The 720 × 1558 H.264 clips use the app’s stereo mix, demo recordings only and WebP posters. Select a poster to play inline. Verify that the initial page loads no MP4 files and that starting a sound or another video pauses the previous clip.
 - `sounds/` contains 20 miniatures and 20-second stereo MP3 excerpts from the app’s synthesized background and detail stems. Each preview starts four seconds in, mixes the two stems at 1 to 0.8, targets −23 LUFS and fades out. Only requested clips load.
-- `player.js` keeps the scene mappings in sync with the app’s SoundscapeCategory. Check all seven lists after changing the catalog. Switching tracks or closing the list should silence the previous clip.
-- Check the distance, piano overlay and ten-second timer at `#demo`. These are browser approximations of the iOS controls. The website never asks for microphone access. Check keyboard navigation and reduced motion in both languages.
+- `player.js` keeps the scene mappings in sync with the app’s SoundscapeCategory. Check all scene lists after changing the catalog. Switching tracks or closing the list should silence the previous clip.
+- Check the distance, piano overlay and ten-second timer at `#demo`. These are browser approximations of the iOS controls. The website never asks for microphone access. Check keyboard navigation and reduced motion in every language, including right-to-left Arabic.
 
-When changing `styles.css`, `player.js` or `mark.svg`, refresh the corresponding `?v=` value in both languages using the first ten characters of the file’s SHA-256 digest. This keeps returning visitors from loading an earlier asset with new HTML.
+When changing `language.js`, `styles.css`, `player.js` or `mark.svg`, refresh the corresponding `?v=` value across all pages using the first ten characters of the file’s SHA-256 digest. This keeps returning visitors from loading an earlier asset with new HTML.
 
 ## Pages
 
 - `/` — landing page (`index.html`)
 - `/support.html` — support and FAQ
 - `/privacy.html` — privacy policy
+- `/credits.html` — sound credits
 - `/terms.html` — terms of use
 
 ## App Store Connect URLs
@@ -27,8 +28,24 @@ When changing `styles.css`, `player.js` or `mark.svg`, refresh the corresponding
 - Support URL: `https://zhouyao.github.io/lunvel-portal/support.html`
 - Privacy Policy URL: `https://zhouyao.github.io/lunvel-portal/privacy.html`
 
-The root pages are in English. Simplified Chinese pages use the same filenames under `zh/`.
-Keep the two versions in sync and link each language switch to the matching page.
+## Languages and shared assets
+
+English lives at the root. Each directory below has the same five HTML filenames.
+
+| Language | Directory |
+| --- | --- |
+| Simplified Chinese | `zh/` |
+| Traditional Chinese | `zh-hant/` |
+| Japanese | `ja/` |
+| Korean | `ko/` |
+| Mexican Spanish | `es/` |
+| Brazilian Portuguese | `pt-br/` |
+| Thai | `th/` |
+| Arabic | `ar/` |
+
+Keep language menus and alternate links pointed at the matching page. The menu works without JavaScript. `language.js` preserves the current section when switching languages.
+
+Reuse the English artwork, posters and `videos/en-*` clips for all locales except Simplified Chinese, which retains its existing media. All locales share the same sound files. Update `#player-labels` in each new locale’s index when changing dynamic player text. English and Simplified Chinese use the defaults in `player.js`.
 
 ## 简体中文网址
 

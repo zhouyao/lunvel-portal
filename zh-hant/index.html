@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunvel — 每個此刻，都有聲音相伴</title>
+  <meta name="description" content="試聽 Lunvel 的精選聲音，陪你入睡、閱讀和專注。拖動圖形改變聲音遠近，試著在雨聲裡加入一段琴聲。">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../mark.svg?v=f5b87c6d30" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=fcb6e0ace1">
+  <noscript><style>.sample, .arrows, #demo, .films button { display:none } .card { pointer-events:none }</style></noscript>
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/index.html">
+  <link rel="alternate" hreflang="zh-Hant" href="index.html">
+  <link rel="alternate" hreflang="ja" href="../ja/index.html">
+  <link rel="alternate" hreflang="ko" href="../ko/index.html">
+  <link rel="alternate" hreflang="es-MX" href="../es/index.html">
+  <link rel="alternate" hreflang="pt-BR" href="../pt-br/index.html">
+  <link rel="alternate" hreflang="th" href="../th/index.html">
+  <link rel="alternate" hreflang="ar" href="../ar/index.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <script defer src="../language.js?v=6cdfe811a2"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="../art/wordmark.svg?v=6dca6030b8" alt="Lunvel" width="140" height="24"></a>
+    <nav aria-label="主導航">
+      <a href="#scenes">聲景</a>
+      <a href="#videos">功能示範</a>
+      <a href="support.html">協助</a>
+    </nav>
+    <details class="languages">
+      <summary class="language" aria-label="語言 · 繁體中文"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg><span>繁體中文</span></summary>
+      <nav aria-label="語言">
+        <a href="../index.html" lang="en" hreflang="en" dir="auto">English</a>
+        <a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans" dir="auto">简体中文</a>
+        <a href="index.html" lang="zh-Hant" hreflang="zh-Hant" dir="auto" aria-current="page">繁體中文</a>
+        <a href="../ja/index.html" lang="ja" hreflang="ja" dir="auto">日本語</a>
+        <a href="../ko/index.html" lang="ko" hreflang="ko" dir="auto">한국어</a>
+        <a href="../es/index.html" lang="es-MX" hreflang="es-MX" dir="auto">Español</a>
+        <a href="../pt-br/index.html" lang="pt-BR" hreflang="pt-BR" dir="auto">Português</a>
+        <a href="../th/index.html" lang="th" hreflang="th" dir="auto">ไทย</a>
+        <a href="../ar/index.html" lang="ar" hreflang="ar" dir="auto">العربية</a>
+      </nav>
+    </details>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>iPhone 與 iPad 聲景應用</p>
+        <h1>每個此刻，<br>都有聲音相伴。</h1>
+        <p class="lead">聽著雨讀書，枕著潮聲入睡。<br>也可以把想念的聲音，輕輕放進來。</p>
+        <div class="sample">
+          <button class="play" data-label="立即試聽"><span>立即試聽</span></button>
+          <div class="track">
+            <div class="wave" aria-hidden="true"></div>
+            <div>月下潮汐 <time>0:20</time></div>
+          </div>
+        </div>
+      </div>
+      <img class="tide" src="../art/tide.svg" width="880" height="620" alt="" fetchpriority="high">
+    </section>
+    <section id="scenes">
+      <div class="section-title">
+        <h2>聲景</h2>
+        <div class="arrows">
+          <button class="round" aria-label="上一組聲景"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="round" aria-label="下一組聲景"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
+      </div>
+      <div class="gallery">
+        <button class="card" data-scene="sleep" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/sleep.svg" alt="" width="144" height="192"></span>
+          <span>睡眠</span>
+        </button>
+        <button class="card" data-scene="reading" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/reading.svg" alt="" width="144" height="192"></span>
+          <span>閱讀</span>
+        </button>
+        <button class="card" data-scene="focus" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/focus.svg" alt="" width="144" height="192"></span>
+          <span>專注</span>
+        </button>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
+          <span>通勤</span>
+        </button>
+        <button class="card" data-scene="rain" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/rain.svg" alt="" width="144" height="192"></span>
+          <span>雨天</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
+          <span>小憩</span>
+        </button>
+        <button class="card" data-scene="home" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/home.svg" alt="" width="144" height="192"></span>
+          <span>想家</span>
+        </button>
+      </div>
+    </section>
+    <section id="videos" aria-labelledby="videos-title">
+      <div class="section-title">
+        <h2 id="videos-title">App 操作實錄</h2>
+        <div class="arrows">
+          <button class="round" aria-label="上一組影片"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="round" aria-label="下一組影片"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
+      </div>
+      <div class="films">
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/en-scenes.webp" src="../videos/en-scenes.mp4"
+              aria-labelledby="scenes-title" aria-describedby="scenes-caption"></video>
+            <button class="start" aria-label="播放從聲景開始" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放從聲景開始"></button>
+            <h3 id="scenes-title">從聲景開始</h3>
+            <time datetime="PT12S">0:12</time>
+            <p id="scenes-caption">打開「睡眠」，選擇「月下潮汐」，輕點播放條展開播放器。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/en-distance.webp" src="../videos/en-distance.mp4"
+              aria-labelledby="distance-title" aria-describedby="distance-caption"></video>
+            <button class="start" aria-label="播放調遠近與換聲" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放調遠近與換聲"></button>
+            <h3 id="distance-title">調遠近與換聲</h3>
+            <time datetime="PT11S">0:11</time>
+            <p id="distance-caption">上拖讓潮聲遠去，下拖讓它靠近。向左滑動，換成「長弦」。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/en-mix.webp" src="../videos/en-mix.mp4"
+              aria-labelledby="mix-title" aria-describedby="mix-caption"></video>
+            <button class="start" aria-label="播放加入留聲" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放加入留聲"></button>
+            <h3 id="mix-title">加入留聲</h3>
+            <time datetime="PT12S">0:12</time>
+            <p id="mix-caption">打開「留聲」，讓一段示例鋼琴聲和「雨落窗前」一起播放。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/en-flow.webp" src="../videos/en-flow.mp4"
+              aria-labelledby="flow-title" aria-describedby="flow-caption"></video>
+            <button class="start" aria-label="播放切換聽感" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放切換聽感"></button>
+            <h3 id="flow-title">切換聽感</h3>
+            <time datetime="PT15S">0:15</time>
+            <p id="flow-caption">同一段弦樂，先聽「搖曳」，再換成「環抱」。</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="../videos/en-timer.webp" src="../videos/en-timer.mp4"
+              aria-labelledby="timer-title" aria-describedby="timer-caption"></video>
+            <button class="start" aria-label="播放設定定時" tabindex="-1" hidden></button>
+          </div>
+          <figcaption>
+            <button class="toggle" aria-label="播放設定定時"></button>
+            <h3 id="timer-title">設定定時</h3>
+            <time datetime="PT15S">0:15</time>
+            <p id="timer-caption">在播放器右上角選 15 分鐘，播放中再加 15 分鐘。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="demo">
+      <div class="guide">
+        <p class="eyebrow">功能示範</p>
+        <h2>親手試一試</h2>
+        <div class="choices" role="group" aria-label="選擇示範">
+          <button data-mode="distance" aria-pressed="true">遠近</button>
+          <button data-mode="mix" aria-pressed="false">留聲</button>
+          <button data-mode="timer" aria-pressed="false">定時</button>
+        </div>
+        <div class="instructions" aria-live="polite">
+          <p id="distance">播放潮聲，往下拖動波浪，讓浪花靠近。往上拖，聽著細節慢慢融進遠處的海。</p>
+          <p id="mix" hidden>先聽雨，再疊上一段示例琴聲。在 App 裡，你可以錄製或匯入最長一分鐘的留聲，和任何背景聲一起聽。</p>
+          <p id="timer" hidden>用十秒聽完潮聲漸弱的過程。在 App 裡，輕點首頁播放條或播放器右上角的定時按鈕，選擇想聽的長度。</p>
+        </div>
+      </div>
+      <div class="studio" data-mode="distance">
+        <div class="stage">
+          <img class="shape" loading="lazy" alt="" width="280" height="280" src="../art/coast.svg">
+          <input type="range" min="0" max="100" value="55" aria-label="聲音靠近程度" aria-describedby="distance">
+          <div class="scale" aria-hidden="true"><span>遠去</span><i></i>靠近</div>
+          <output class="count" aria-live="off" hidden>0:10</output>
+        </div>
+        <div class="tools">
+          <button class="play" data-label="播放潮聲"><span>播放潮聲</span></button>
+          <button class="layer" aria-pressed="false" hidden>加入琴聲</button>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <h2>把聲音留在身邊</h2>
+      <p>在 iPhone 和 iPad 上，按此刻的心情挑選聲音。無需註冊，離線也能聽。你還可以用 Apple Watch 遙控手機或直接播放。需要 iOS 17、iPadOS 17 或更高版本。留聲預設儲存在本機，你也可以開啟 iCloud 同步或匯出。</p>
+      <a href="support.html">查看使用指南<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </aside>
+    <noscript><p><a href="../sounds/coast.mp3">試聽月下潮汐</a> · 開啟 JavaScript 後可使用互動示範。</p></noscript>
+  </main>
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="dialog-top">
+      <h2 id="library-title"></h2>
+      <form method="dialog"><button class="round" aria-label="關閉"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+    </div>
+    <div class="tracks"></div>
+  </dialog>
+  <script type="application/json" id="player-labels">{
+  "Moonlit tide": "月下潮汐",
+  "Deep space": "無邊深空",
+  "Wordless choir": "無詞和聲",
+  "First snow": "初雪",
+  "Mist": "薄霧",
+  "Lake boat": "湖心小舟",
+  "Pines": "松間",
+  "Window rain": "雨落窗前",
+  "Velvet": "天鵝絨",
+  "Bamboo": "竹影",
+  "Timber": "原木",
+  "Forest cabin": "森林木屋",
+  "Strings": "長弦",
+  "Fan breeze": "老風扇",
+  "Mountain": "遠山",
+  "Drift": "懸浮",
+  "Night train": "深夜列車",
+  "Dunes": "風過沙丘",
+  "Under the eaves": "簷下聽水",
+  "Moon harp": "月光豎琴",
+  "Play": "播放",
+  "Pause": "暫停",
+  "Play tide": "播放潮聲",
+  "Play rain": "播放雨聲",
+  "Start 10s demo": "開始 10 秒示範",
+  "Add piano": "加入琴聲",
+  "Remove piano": "移除琴聲",
+  "Could not play this preview. Please try again.": "試聽載入失敗，請再試一次。"
+}</script>
+  <script src="../player.js?v=ecf4fee07e"></script>
+  <footer class="wrap">
+    <span>© 2026 Lunvel</span>
+    <nav aria-label="頁腳">
+      <a href="support.html">協助</a>
+      <a href="credits.html">聲音來源與致謝</a>
+      <a href="privacy.html">隱私權政策</a>
+      <a href="terms.html">使用條款</a>
+    </nav>
+  </footer>
+</body>
+</html>

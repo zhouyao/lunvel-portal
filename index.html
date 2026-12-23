@@ -4,13 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lunvel — A sound for every moment</title>
-  <meta name="description" content="Listen to 20 sounds for sleep, reading and focus. Try moving a sound closer or layering a melody over rain, then make it yours in Lunvel for iPhone.">
+  <meta name="description" content="Preview sounds for sleep, reading and focus. Try moving a sound closer or layering a melody over rain, then make it yours in Lunvel for iPhone and iPad.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="mark.svg?v=f5b87c6d30" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=8169cf845d">
+  <link rel="stylesheet" href="styles.css?v=fcb6e0ace1">
   <noscript><style>.sample, .arrows, #demo, .films button { display:none } .card { pointer-events:none }</style></noscript>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-Hans" href="zh/index.html">
+  <link rel="alternate" hreflang="zh-Hant" href="zh-hant/index.html">
+  <link rel="alternate" hreflang="ja" href="ja/index.html">
+  <link rel="alternate" hreflang="ko" href="ko/index.html">
+  <link rel="alternate" hreflang="es-MX" href="es/index.html">
+  <link rel="alternate" hreflang="pt-BR" href="pt-br/index.html">
+  <link rel="alternate" hreflang="th" href="th/index.html">
+  <link rel="alternate" hreflang="ar" href="ar/index.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <script defer src="language.js?v=6cdfe811a2"></script>
 </head>
 <body>
   <header class="wrap">
@@ -20,12 +29,25 @@
       <a href="#videos">Demos</a>
       <a href="support.html">Support</a>
     </nav>
-    <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh/index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg>中文</a>
+    <details class="languages">
+      <summary class="language" aria-label="Language · English"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg><span>English</span></summary>
+      <nav aria-label="Language">
+        <a href="index.html" lang="en" hreflang="en" dir="auto" aria-current="page">English</a>
+        <a href="zh/index.html" lang="zh-Hans" hreflang="zh-Hans" dir="auto">简体中文</a>
+        <a href="zh-hant/index.html" lang="zh-Hant" hreflang="zh-Hant" dir="auto">繁體中文</a>
+        <a href="ja/index.html" lang="ja" hreflang="ja" dir="auto">日本語</a>
+        <a href="ko/index.html" lang="ko" hreflang="ko" dir="auto">한국어</a>
+        <a href="es/index.html" lang="es-MX" hreflang="es-MX" dir="auto">Español</a>
+        <a href="pt-br/index.html" lang="pt-BR" hreflang="pt-BR" dir="auto">Português</a>
+        <a href="th/index.html" lang="th" hreflang="th" dir="auto">ไทย</a>
+        <a href="ar/index.html" lang="ar" hreflang="ar" dir="auto">العربية</a>
+      </nav>
+    </details>
   </header>
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>Soundscapes for iPhone</p>
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>Soundscapes for iPhone and iPad</p>
         <h1>A sound for<br>every moment.</h1>
         <p class="lead">Read to the sound of rain. Fall asleep to the tide.<br> Weave in a voice you miss.</p>
         <div class="sample">
@@ -183,7 +205,7 @@
     </section>
     <aside>
       <h2>Keep listening offline</h2>
-      <p>Lunvel runs on iPhone with iOS 17 or later. Listen without an account, even offline. Your recordings stay on your device unless you choose to sync with iCloud or export them.</p>
+      <p>Explore sounds for sleep, reading and focus on iPhone and iPad with iOS or iPadOS 17 or later. Use Apple Watch to control your iPhone or listen directly from your wrist. Listen without an account, even offline. Your recordings stay on your device unless you choose to sync with iCloud or export them.</p>
       <a href="support.html">Explore the listening guide<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </aside>
     <noscript><p><a href="sounds/coast.mp3">Listen to Moonlit tide</a> · Enable JavaScript for interactive demos.</p></noscript>
@@ -195,7 +217,7 @@
     </div>
     <div class="tracks"></div>
   </dialog>
-  <script src="player.js?v=66824d43e3"></script>
+  <script src="player.js?v=ecf4fee07e"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="Footer">
