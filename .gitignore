@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+*.pem
+*.key
+*.p12
+
+# Steamworks credentials and session data
+*.ssfn
+ssfn*
+config.vdf
+loginusers.vdf
+local.vdf
+cookies.txt
+cookies.json
+*.cookies
+storageState.json
+*user-data-dir*
+chromium-profile/
+partner-profile/
+partner-dry-run*.json
+admin-save-payload*.json
+
+# Editors and temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+node_modules/
+.cache/
+.tmp/
