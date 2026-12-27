@@ -47,14 +47,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>iPhone 與 iPad 聲景應用</p>
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg><span>1.0.1 試聽</span></p>
         <h1>每個此刻，<br>都有聲音相伴。</h1>
-        <p class="lead">聽著雨讀書，枕著潮聲入睡。<br>也可以把想念的聲音，輕輕放進來。</p>
+        <p class="lead">聽著雨讀書，伴著輕柔的弦樂入睡。<br>也可以把想念的聲音，輕輕放進來。</p>
         <div class="sample">
-          <button class="play" data-label="立即試聽"><span>立即試聽</span></button>
+          <button class="play" aria-describedby="sample-title" data-label="立即試聽"><span>立即試聽</span></button>
           <div class="track">
             <div class="wave" aria-hidden="true"></div>
-            <div>月下潮汐 <time>0:20</time></div>
+            <div id="sample-title" style="display:flex; justify-content:space-between; gap:.4em"><span>暮弦</span><time>0:20</time></div>
           </div>
         </div>
       </div>
@@ -68,10 +68,19 @@
           <button class="round" aria-label="下一組聲景"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
       </div>
+      <p class="instructions" style="max-width: 48em; min-height: auto; margin: 0 0 1.6rem"><bdi>1.0.1</bdi> 仍在審核中，尚未上架。可以先在這裡聽聽「夏夜蟲聲」和「拇指琴盒」，以及重新調整的「雨落窗前」雨聲和「森林木屋」營火聲。</p>
       <div class="gallery">
         <button class="card" data-scene="sleep" aria-haspopup="dialog">
           <span class="cover"><img src="../art/sleep.svg" alt="" width="144" height="192"></span>
           <span>睡眠</span>
+        </button>
+        <button class="card" data-scene="wake" style="--ink:#9bb4d0; --x:50%; --y:45.31%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/wake.svg" alt="" width="144" height="192"></span>
+          <span>夜醒</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
+          <span>小憩</span>
         </button>
         <button class="card" data-scene="reading" aria-haspopup="dialog">
           <span class="cover"><img src="../art/reading.svg" alt="" width="144" height="192"></span>
@@ -81,17 +90,17 @@
           <span class="cover"><img src="../art/focus.svg" alt="" width="144" height="192"></span>
           <span>專注</span>
         </button>
-        <button class="card" data-scene="commute" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
-          <span>通勤</span>
+        <button class="card" data-scene="relax" style="--ink:#a3cbac; --x:75.69%; --y:30.73%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/relax.svg" alt="" width="144" height="192"></span>
+          <span>放鬆</span>
         </button>
         <button class="card" data-scene="rain" aria-haspopup="dialog">
           <span class="cover"><img src="../art/rain.svg" alt="" width="144" height="192"></span>
           <span>雨天</span>
         </button>
-        <button class="card" data-scene="nap" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
-          <span>小憩</span>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
+          <span>通勤</span>
         </button>
         <button class="card" data-scene="home" aria-haspopup="dialog">
           <span class="cover"><img src="../art/home.svg" alt="" width="144" height="192"></span>
@@ -208,7 +217,7 @@
       <p>在 iPhone 和 iPad 上，按此刻的心情挑選聲音。無需註冊，離線也能聽。你還可以用 Apple Watch 遙控手機或直接播放。需要 iOS 17、iPadOS 17 或更高版本。留聲預設儲存在本機，你也可以開啟 iCloud 同步或匯出。</p>
       <a href="support.html">查看使用指南<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </aside>
-    <noscript><p><a href="../sounds/coast.mp3">試聽月下潮汐</a> · 開啟 JavaScript 後可使用互動示範。</p></noscript>
+    <noscript><p><a href="../sounds/umber.mp3?v=101">試聽暮弦</a> · 開啟 JavaScript 後可使用互動示範。</p></noscript>
   </main>
   <dialog id="library" aria-labelledby="library-title">
     <div class="dialog-top">
@@ -218,6 +227,7 @@
     <div class="tracks"></div>
   </dialog>
   <script type="application/json" id="player-labels">{
+  "1.0.1 preview": "1.0.1 試聽",
   "Moonlit tide": "月下潮汐",
   "Deep space": "無邊深空",
   "Wordless choir": "無詞和聲",
@@ -245,9 +255,20 @@
   "Start 10s demo": "開始 10 秒示範",
   "Add piano": "加入琴聲",
   "Remove piano": "移除琴聲",
-  "Could not play this preview. Please try again.": "試聽載入失敗，請再試一次。"
+  "Could not play this preview. Please try again.": "試聽載入失敗，請再試一次。",
+  "Dusk strings": "暮弦",
+  "Window breeze": "窗外一線風",
+  "Harp by moonlight": "月下豎琴",
+  "Felt piano": "氈鍵微光",
+  "Hollow wood": "空心木",
+  "Valley birdsong": "一隻鳥的山谷",
+  "Woodland leaves": "林地碎葉",
+  "Sunlit window": "晴窗一刻",
+  "Passing lights": "沿線的燈",
+  "Summer crickets": "夏夜蟲聲",
+  "Kalimba": "拇指琴盒"
 }</script>
-  <script src="../player.js?v=ecf4fee07e"></script>
+  <script src="../player.js?v=14778e3c1b"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="頁腳">

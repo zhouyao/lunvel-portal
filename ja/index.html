@@ -47,14 +47,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>iPhone と iPad のためのサウンドスケープ</p>
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg><span>1.0.1 先行試聴</span></p>
         <h1>どんな時間にも<br>寄り添う音を。</h1>
-        <p class="lead">雨音と一緒に本を開く。波音に包まれて眠る。会いたい人の声を、そっと重ねる。</p>
+        <p class="lead">雨音と一緒に本を開く。やわらかな弦の音に包まれて眠る。会いたい人の声を、そっと重ねる。</p>
         <div class="sample">
-          <button class="play" data-label="試聴する"><span>試聴する</span></button>
+          <button class="play" aria-describedby="sample-title" data-label="試聴する"><span>試聴する</span></button>
           <div class="track">
             <div class="wave" aria-hidden="true"></div>
-            <div>月夜の潮騒 <time>0:20</time></div>
+            <div id="sample-title" style="display:flex; justify-content:space-between; gap:.4em"><span>夕暮れの弦</span><time>0:20</time></div>
           </div>
         </div>
       </div>
@@ -68,10 +68,19 @@
           <button class="round" aria-label="次のシーン"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
       </div>
+      <p class="instructions" style="max-width: 48em; min-height: auto; margin: 0 0 1.6rem">バージョン<bdi>1.0.1</bdi>は審査中で、まだ配信されていません。新しい「夏夜の虫の音」と「カリンバ」、音を調整した「窓辺の雨」と「森の小屋」をここで先に試聴できます。</p>
       <div class="gallery">
         <button class="card" data-scene="sleep" aria-haspopup="dialog">
           <span class="cover"><img src="../art/sleep.svg" alt="" width="144" height="192"></span>
           <span>睡眠</span>
+        </button>
+        <button class="card" data-scene="wake" style="--ink:#9bb4d0; --x:50%; --y:45.31%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/wake.svg" alt="" width="144" height="192"></span>
+          <span>夜中の目覚め</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
+          <span>昼寝</span>
         </button>
         <button class="card" data-scene="reading" aria-haspopup="dialog">
           <span class="cover"><img src="../art/reading.svg" alt="" width="144" height="192"></span>
@@ -81,17 +90,17 @@
           <span class="cover"><img src="../art/focus.svg" alt="" width="144" height="192"></span>
           <span>集中</span>
         </button>
-        <button class="card" data-scene="commute" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
-          <span>通勤</span>
+        <button class="card" data-scene="relax" style="--ink:#a3cbac; --x:75.69%; --y:30.73%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/relax.svg" alt="" width="144" height="192"></span>
+          <span>リラックス</span>
         </button>
         <button class="card" data-scene="rain" aria-haspopup="dialog">
           <span class="cover"><img src="../art/rain.svg" alt="" width="144" height="192"></span>
           <span>雨の日</span>
         </button>
-        <button class="card" data-scene="nap" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
-          <span>昼寝</span>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
+          <span>通勤</span>
         </button>
         <button class="card" data-scene="home" aria-haspopup="dialog">
           <span class="cover"><img src="../art/home.svg" alt="" width="144" height="192"></span>
@@ -208,7 +217,7 @@
       <p>iOS 17、iPadOS 17以降の iPhone と iPad で、読書や集中、眠りに合う音を。Apple Watch で iPhone を操作したり、手元で直接聴いたりできます。登録は不要です。録音は、iCloud 同期や書き出しを選ばない限り、端末内に保存されます。</p>
       <a href="support.html">使い方を読む<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </aside>
-    <noscript><p><a href="../sounds/coast.mp3">「月夜の潮騒」を聴く</a> · 体験デモには JavaScript を有効にしてください。</p></noscript>
+    <noscript><p><a href="../sounds/umber.mp3?v=101">「夕暮れの弦」を聴く</a> · 体験デモには JavaScript を有効にしてください。</p></noscript>
   </main>
   <dialog id="library" aria-labelledby="library-title">
     <div class="dialog-top">
@@ -218,6 +227,7 @@
     <div class="tracks"></div>
   </dialog>
   <script type="application/json" id="player-labels">{
+  "1.0.1 preview": "1.0.1 先行試聴",
   "Moonlit tide": "月夜の潮騒",
   "Deep space": "深宇宙",
   "Wordless choir": "言葉のない合唱",
@@ -245,9 +255,20 @@
   "Start 10s demo": "10秒間試す",
   "Add piano": "ピアノを追加",
   "Remove piano": "ピアノを外す",
-  "Could not play this preview. Please try again.": "試聴できませんでした。もう一度お試しください。"
+  "Could not play this preview. Please try again.": "試聴できませんでした。もう一度お試しください。",
+  "Dusk strings": "夕暮れの弦",
+  "Window breeze": "窓辺の風",
+  "Harp by moonlight": "月明かりのハープ",
+  "Felt piano": "フェルトピアノ",
+  "Hollow wood": "空洞の木",
+  "Valley birdsong": "谷の鳥の声",
+  "Woodland leaves": "森の葉",
+  "Sunlit window": "陽だまりの窓",
+  "Passing lights": "通り過ぎる光",
+  "Summer crickets": "夏夜の虫の音",
+  "Kalimba": "カリンバ"
 }</script>
-  <script src="../player.js?v=ecf4fee07e"></script>
+  <script src="../player.js?v=14778e3c1b"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="フッター">

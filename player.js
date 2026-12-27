@@ -4,6 +4,7 @@ const $ = selector => document.querySelector(selector);
 const zh = document.documentElement.lang === 'zh-Hans';
 const labels = JSON.parse($('#player-labels')?.textContent || '{}');
 const local = (en, cn) => zh ? cn : (labels[en] ?? en);
+const previewLabel = local('1.0.1 preview', '1.0.1 预听');
 const prefix = new URL('.', document.currentScript.src).href;
 const library = $('#library');
 const studio = $('.studio');
@@ -15,32 +16,58 @@ const sample = $('.sample .play');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const scenes = {
-  sleep: ['coast', 'moon', 'choir', 'snow', 'mist', 'boat', 'pines', 'tokyo'],
-  reading: ['velvet', 'bamboo', 'timber', 'cabin', 'strings', 'mist'],
-  focus: ['pines', 'fan', 'snow', 'mountain', 'drift', 'tokyo'],
-  commute: ['train', 'drift', 'strings', 'dunes', 'fan', 'velvet'],
-  rain: ['tokyo', 'courtyard'],
-  nap: ['mist', 'boat', 'harp', 'pines', 'snow', 'choir'],
-  home: ['cabin', 'velvet', 'courtyard', 'harp', 'strings', 'bamboo']
+  sleep: ['coast', 'tokyo', 'moon', 'mist', 'umber'],
+  wake: ['fan', 'casement', 'tokyo', 'lunar'],
+  nap: ['boat', 'choir', 'pines', 'sunlit'],
+  reading: ['snow', 'felt', 'bamboo', 'fan'],
+  focus: ['fan', 'drift', 'tokyo', 'hollow'],
+  relax: ['coast', 'glen', 'cabin', 'strings', 'leaves', 'timber', 'tines'],
+  rain: ['tokyo', 'cabin', 'courtyard', 'velvet'],
+  commute: ['train', 'drift', 'mountain', 'lanterns', 'dunes'],
+  home: ['cabin', 'courtyard', 'harp', 'bamboo', 'meadow']
 };
 const titles = {
-  coast: local('Moonlit tide', '月下潮汐'), moon: local('Deep space', '无边深空'),
-  choir: local('Wordless choir', '无词和声'), snow: local('First snow', '初雪'),
-  mist: local('Mist', '薄雾'), boat: local('Lake boat', '湖心小舟'),
-  pines: local('Pines', '松间'), tokyo: local('Window rain', '雨落窗前'),
-  velvet: local('Velvet', '天鹅绒'), bamboo: local('Bamboo', '竹影'),
-  timber: local('Timber', '原木'), cabin: local('Forest cabin', '森林木屋'),
-  strings: local('Strings', '长弦'), fan: local('Fan breeze', '老风扇'),
-  mountain: local('Mountain', '远山'), drift: local('Drift', '悬浮'),
-  train: local('Night train', '深夜列车'), dunes: local('Dunes', '风过沙丘'),
-  courtyard: local('Under the eaves', '檐下听水'), harp: local('Moon harp', '月光竖琴')
+  umber: local('Dusk strings', '暮弦'),
+  casement: local('Window breeze', '窗外一线风'),
+  lunar: local('Harp by moonlight', '月下竖琴'),
+  felt: local('Felt piano', '毡键微光'),
+  hollow: local('Hollow wood', '空心木'),
+  glen: local('Valley birdsong', '一只鸟的山谷'),
+  leaves: local('Woodland leaves', '林地碎叶'),
+  sunlit: local('Sunlit window', '晴窗一刻'),
+  lanterns: local('Passing lights', '沿线的灯'),
+  meadow: local('Summer crickets', '夏夜虫声'),
+  tines: local('Kalimba', '拇指琴盒'),
+  snow: local('First snow', '初雪'),
+  fan: local('Fan breeze', '老风扇'),
+  harp: local('Moon harp', '月光竖琴'),
+  dunes: local('Dunes', '风过沙丘'),
+  bamboo: local('Bamboo', '竹影'),
+  boat: local('Lake boat', '湖心小舟'),
+  courtyard: local('Under the eaves', '檐下听水'),
+  choir: local('Wordless choir', '无词和声'),
+  tokyo: local('Window rain', '雨落窗前'),
+  cabin: local('Forest cabin', '森林木屋'),
+  train: local('Night train', '深夜列车'),
+  coast: local('Moonlit tide', '月下潮汐'),
+  moon: local('Deep space', '无边深空'),
+  mist: local('Mist', '薄雾'),
+  velvet: local('Velvet', '天鹅绒'),
+  strings: local('Strings', '长弦'),
+  timber: local('Timber', '原木'),
+  drift: local('Drift', '悬浮'),
+  pines: local('Pines', '松间'),
+  mountain: local('Mountain', '远山')
 };
 
-// Peak envelope of the 20-second coast excerpt.
-const peaks = [8,17,18,18,18,21,19,24,17,19,17,18,19,17,15,15,23,15,16,12,13,14,10,18,15,17,16,20,19,23,17,27,16,19,16,15,12,6,4,2];
+// Only these two sounds are absent from the released app.
+for (const id of ['meadow', 'tines']) titles[id] += ' · ' + previewLabel;
+
+// Peak envelope of the 20-second umber excerpt.
+const peaks = [27, 25, 23, 21, 25, 25, 21, 17, 13, 4, 3, 6, 6, 9, 7, 8, 8, 6, 6, 7, 7, 5, 5, 4, 2, 0, 2, 5, 12, 17, 27, 25, 23, 22, 21, 19, 21, 18, 9, 3];
 const bars = peaks.map(peak => {
   const bar = document.createElement('i');
-  bar.style.height = Math.max(3, (peak - 10) * 1.6) + 'px';
+  bar.style.height = Math.max(3, peak * .86) + 'px';
   $('.wave').append(bar);
   return bar;
 });
@@ -83,7 +110,7 @@ function stopAudio() {
 }
 
 async function loadClip(id, signal) {
-  const response = await fetch(prefix + 'sounds/' + id + '.mp3', { signal });
+  const response = await fetch(prefix + 'sounds/' + id + '.mp3?v=101', { signal });
   if (!response.ok) throw new Error('Clip unavailable');
   return audio.decodeAudioData(await response.arrayBuffer());
 }
@@ -188,7 +215,7 @@ async function toggle(button, sound) {
     else button.after(message);
   }
 }
-sample.onclick = () => toggle(sample, 'coast');
+sample.onclick = () => toggle(sample, 'umber');
 demo.onclick = () => toggle(demo, 'coast');
 window.addEventListener('pagehide', stopAudio);
 
@@ -223,7 +250,7 @@ for (const card of gallery.children) {
       row.dataset.sound = sound;
       row.dataset.label = local('Play', '播放');
       row.innerHTML = `<img alt="" width="36" height="36" src="${prefix}sounds/${sound}.svg">
-        <span>${titles[sound]}</span><time></time><span class="toggle" aria-hidden="true"></span>`;
+        <span dir="auto" style="overflow-wrap:anywhere">${titles[sound]}</span><time></time><span class="toggle" aria-hidden="true"></span>`;
       paint(row, false);
       row.onclick = () => toggle(row, sound);
       $('.tracks').append(row);

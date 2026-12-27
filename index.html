@@ -47,14 +47,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>Soundscapes for iPhone and iPad</p>
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg><span>1.0.1 preview</span></p>
         <h1>A sound for<br>every moment.</h1>
-        <p class="lead">Read to the sound of rain. Fall asleep to the tide.<br> Weave in a voice you miss.</p>
+        <p class="lead">Read to the sound of rain. Fall asleep to soft strings.<br> Weave in a voice you miss.</p>
         <div class="sample">
-          <button class="play" data-label="Listen now"><span>Listen now</span></button>
+          <button class="play" aria-describedby="sample-title" data-label="Listen now"><span>Listen now</span></button>
           <div class="track">
             <div class="wave" aria-hidden="true"></div>
-            <div>Moonlit tide <time>0:20</time></div>
+            <div id="sample-title" style="display:flex; justify-content:space-between; gap:.4em"><span>Dusk strings</span><time>0:20</time></div>
           </div>
         </div>
       </div>
@@ -68,10 +68,19 @@
           <button class="round" aria-label="Next scenes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
       </div>
+      <p class="instructions" style="max-width: 48em; min-height: auto; margin: 0 0 1.6rem">Version <bdi>1.0.1</bdi> is under review and isn’t on the App Store yet. Preview Summer crickets and Kalimba here, along with the updated rain in Window rain and fire in Forest cabin.</p>
       <div class="gallery">
         <button class="card" data-scene="sleep" aria-haspopup="dialog">
           <span class="cover"><img src="art/sleep.svg" alt="" width="144" height="192"></span>
           <span>Sleep</span>
+        </button>
+        <button class="card" data-scene="wake" style="--ink:#9bb4d0; --x:50%; --y:45.31%" aria-haspopup="dialog">
+          <span class="cover"><img src="art/wake.svg" alt="" width="144" height="192"></span>
+          <span>Night Waking</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="art/nap.svg" alt="" width="144" height="192"></span>
+          <span>Nap</span>
         </button>
         <button class="card" data-scene="reading" aria-haspopup="dialog">
           <span class="cover"><img src="art/reading.svg" alt="" width="144" height="192"></span>
@@ -81,17 +90,17 @@
           <span class="cover"><img src="art/focus.svg" alt="" width="144" height="192"></span>
           <span>Focus</span>
         </button>
-        <button class="card" data-scene="commute" aria-haspopup="dialog">
-          <span class="cover"><img src="art/commute.svg" alt="" width="144" height="192"></span>
-          <span>Commute</span>
+        <button class="card" data-scene="relax" style="--ink:#a3cbac; --x:75.69%; --y:30.73%" aria-haspopup="dialog">
+          <span class="cover"><img src="art/relax.svg" alt="" width="144" height="192"></span>
+          <span>Relax</span>
         </button>
         <button class="card" data-scene="rain" aria-haspopup="dialog">
           <span class="cover"><img src="art/rain.svg" alt="" width="144" height="192"></span>
           <span>Rainy Day</span>
         </button>
-        <button class="card" data-scene="nap" aria-haspopup="dialog">
-          <span class="cover"><img src="art/nap.svg" alt="" width="144" height="192"></span>
-          <span>Nap</span>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="art/commute.svg" alt="" width="144" height="192"></span>
+          <span>Commute</span>
         </button>
         <button class="card" data-scene="home" aria-haspopup="dialog">
           <span class="cover"><img src="art/home.svg" alt="" width="144" height="192"></span>
@@ -208,7 +217,7 @@
       <p>Explore sounds for sleep, reading and focus on iPhone and iPad with iOS or iPadOS 17 or later. Use Apple Watch to control your iPhone or listen directly from your wrist. Listen without an account, even offline. Your recordings stay on your device unless you choose to sync with iCloud or export them.</p>
       <a href="support.html">Explore the listening guide<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </aside>
-    <noscript><p><a href="sounds/coast.mp3">Listen to Moonlit tide</a> · Enable JavaScript for interactive demos.</p></noscript>
+    <noscript><p><a href="sounds/umber.mp3?v=101">Listen to Dusk strings</a> · Enable JavaScript for interactive demos.</p></noscript>
   </main>
   <dialog id="library" aria-labelledby="library-title">
     <div class="dialog-top">
@@ -217,7 +226,7 @@
     </div>
     <div class="tracks"></div>
   </dialog>
-  <script src="player.js?v=ecf4fee07e"></script>
+  <script src="player.js?v=14778e3c1b"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="Footer">

@@ -47,14 +47,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>Paisajes sonoros para iPhone y iPad</p>
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg><span>Avance de 1.0.1</span></p>
         <h1>Un sonido para<br>cada momento.</h1>
-        <p class="lead">Lee con la lluvia. Duérmete con la marea. Añade la voz de alguien que extrañas.</p>
+        <p class="lead">Lee con la lluvia. Duérmete con el suave sonido de las cuerdas. Añade la voz de alguien que extrañas.</p>
         <div class="sample">
-          <button class="play" data-label="Escuchar"><span>Escuchar</span></button>
+          <button class="play" aria-describedby="sample-title" data-label="Escuchar"><span>Escuchar</span></button>
           <div class="track">
             <div class="wave" aria-hidden="true"></div>
-            <div>Marea bajo la luna <time>0:20</time></div>
+            <div id="sample-title" style="display:flex; justify-content:space-between; gap:.4em"><span>Cuerdas al ocaso</span><time>0:20</time></div>
           </div>
         </div>
       </div>
@@ -68,10 +68,19 @@
           <button class="round" aria-label="Escenas siguientes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
       </div>
+      <p class="instructions" style="max-width: 48em; min-height: auto; margin: 0 0 1.6rem">La versión <bdi>1.0.1</bdi> está en revisión y aún no está disponible en la App Store. Escucha aquí «Grillos de verano» y «Kalimba», además de la lluvia de «Lluvia en la ventana» y el fuego de «Cabaña del bosque» con los nuevos ajustes.</p>
       <div class="gallery">
         <button class="card" data-scene="sleep" aria-haspopup="dialog">
           <span class="cover"><img src="../art/sleep.svg" alt="" width="144" height="192"></span>
           <span>Dormir</span>
+        </button>
+        <button class="card" data-scene="wake" style="--ink:#9bb4d0; --x:50%; --y:45.31%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/wake.svg" alt="" width="144" height="192"></span>
+          <span>Desvelo</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
+          <span>Siesta</span>
         </button>
         <button class="card" data-scene="reading" aria-haspopup="dialog">
           <span class="cover"><img src="../art/reading.svg" alt="" width="144" height="192"></span>
@@ -81,17 +90,17 @@
           <span class="cover"><img src="../art/focus.svg" alt="" width="144" height="192"></span>
           <span>Concentración</span>
         </button>
-        <button class="card" data-scene="commute" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
-          <span>Trayecto</span>
+        <button class="card" data-scene="relax" style="--ink:#a3cbac; --x:75.69%; --y:30.73%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/relax.svg" alt="" width="144" height="192"></span>
+          <span>Relájate</span>
         </button>
         <button class="card" data-scene="rain" aria-haspopup="dialog">
           <span class="cover"><img src="../art/rain.svg" alt="" width="144" height="192"></span>
           <span>Día de lluvia</span>
         </button>
-        <button class="card" data-scene="nap" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
-          <span>Siesta</span>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
+          <span>Trayecto</span>
         </button>
         <button class="card" data-scene="home" aria-haspopup="dialog">
           <span class="cover"><img src="../art/home.svg" alt="" width="144" height="192"></span>
@@ -208,7 +217,7 @@
       <p>Descubre sonidos para leer, concentrarte o dormir en tu iPhone o iPad con iOS o iPadOS 17 o posterior. Controla el iPhone desde el Apple Watch o escucha directamente en el reloj. No necesitas una cuenta. Tus grabaciones se quedan en tu dispositivo a menos que las exportes o actives la sincronización con iCloud.</p>
       <a href="support.html">Ver la guía<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </aside>
-    <noscript><p><a href="../sounds/coast.mp3">Escuchar Marea bajo la luna</a> · Activa JavaScript para probar las demos.</p></noscript>
+    <noscript><p><a href="../sounds/umber.mp3?v=101">Escuchar Cuerdas al ocaso</a> · Activa JavaScript para probar las demos.</p></noscript>
   </main>
   <dialog id="library" aria-labelledby="library-title">
     <div class="dialog-top">
@@ -218,6 +227,7 @@
     <div class="tracks"></div>
   </dialog>
   <script type="application/json" id="player-labels">{
+  "1.0.1 preview": "Avance de 1.0.1",
   "Moonlit tide": "Marea bajo la luna",
   "Deep space": "Espacio profundo",
   "Wordless choir": "Coro sin palabras",
@@ -245,9 +255,20 @@
   "Start 10s demo": "Probar 10 s",
   "Add piano": "Añadir piano",
   "Remove piano": "Quitar piano",
-  "Could not play this preview. Please try again.": "No se pudo reproducir el audio. Vuelve a intentarlo."
+  "Could not play this preview. Please try again.": "No se pudo reproducir el audio. Vuelve a intentarlo.",
+  "Dusk strings": "Cuerdas al ocaso",
+  "Window breeze": "Viento en la ventana",
+  "Harp by moonlight": "Arpa bajo la luna",
+  "Felt piano": "Piano suave",
+  "Hollow wood": "Madera hueca",
+  "Valley birdsong": "Aves del valle",
+  "Woodland leaves": "Hojas del bosque",
+  "Sunlit window": "Ventana al sol",
+  "Passing lights": "Luces de paso",
+  "Summer crickets": "Grillos de verano",
+  "Kalimba": "Kalimba"
 }</script>
-  <script src="../player.js?v=ecf4fee07e"></script>
+  <script src="../player.js?v=14778e3c1b"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="Pie de página">

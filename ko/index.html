@@ -47,14 +47,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>iPhone과 iPad에서 만나는 소리 풍경</p>
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg><span>1.0.1 미리 듣기</span></p>
         <h1>모든 순간에<br>어울리는 소리</h1>
-        <p class="lead">빗소리에 책장을 넘기고 파도 소리에 잠들어요. 그리운 목소리도 살며시 더해 보세요.</p>
+        <p class="lead">빗소리에 책장을 넘기고 잔잔한 현악 선율에 잠들어요. 그리운 목소리도 살며시 더해 보세요.</p>
         <div class="sample">
-          <button class="play" data-label="미리 듣기"><span>미리 듣기</span></button>
+          <button class="play" aria-describedby="sample-title" data-label="미리 듣기"><span>미리 듣기</span></button>
           <div class="track">
             <div class="wave" aria-hidden="true"></div>
-            <div>달빛 물결 <time>0:20</time></div>
+            <div id="sample-title" style="display:flex; justify-content:space-between; gap:.4em"><span>황혼의 현악</span><time>0:20</time></div>
           </div>
         </div>
       </div>
@@ -68,10 +68,19 @@
           <button class="round" aria-label="다음 장면"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
       </div>
+      <p class="instructions" style="max-width: 48em; min-height: auto; margin: 0 0 1.6rem"><bdi>1.0.1</bdi> 버전은 심사 중이며 아직 출시되지 않았어요. 새로운 ‘여름밤 풀벌레’와 ‘칼림바’, 빗소리를 다듬은 ‘창가의 빗소리’와 모닥불 소리를 조정한 ‘숲속 오두막’을 여기서 미리 들어 보세요.</p>
       <div class="gallery">
         <button class="card" data-scene="sleep" aria-haspopup="dialog">
           <span class="cover"><img src="../art/sleep.svg" alt="" width="144" height="192"></span>
           <span>수면</span>
+        </button>
+        <button class="card" data-scene="wake" style="--ink:#9bb4d0; --x:50%; --y:45.31%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/wake.svg" alt="" width="144" height="192"></span>
+          <span>밤중에 깰 때</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
+          <span>낮잠</span>
         </button>
         <button class="card" data-scene="reading" aria-haspopup="dialog">
           <span class="cover"><img src="../art/reading.svg" alt="" width="144" height="192"></span>
@@ -81,17 +90,17 @@
           <span class="cover"><img src="../art/focus.svg" alt="" width="144" height="192"></span>
           <span>집중</span>
         </button>
-        <button class="card" data-scene="commute" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
-          <span>출퇴근</span>
+        <button class="card" data-scene="relax" style="--ink:#a3cbac; --x:75.69%; --y:30.73%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/relax.svg" alt="" width="144" height="192"></span>
+          <span>이완하기</span>
         </button>
         <button class="card" data-scene="rain" aria-haspopup="dialog">
           <span class="cover"><img src="../art/rain.svg" alt="" width="144" height="192"></span>
           <span>비 오는 날</span>
         </button>
-        <button class="card" data-scene="nap" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
-          <span>낮잠</span>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
+          <span>출퇴근</span>
         </button>
         <button class="card" data-scene="home" aria-haspopup="dialog">
           <span class="cover"><img src="../art/home.svg" alt="" width="144" height="192"></span>
@@ -208,7 +217,7 @@
       <p>iOS 17 또는 iPadOS 17 이상에서 독서와 집중, 수면을 위한 소리를 들어 보세요. Apple Watch로 iPhone을 제어하거나 시계에서 직접 들을 수도 있어요. 계정 없이 이용할 수 있고, iCloud 동기화나 내보내기를 선택하지 않으면 녹음은 기기에만 저장돼요.</p>
       <a href="support.html">사용 안내 보기<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </aside>
-    <noscript><p><a href="../sounds/coast.mp3">달빛 물결 듣기</a> · 체험하려면 JavaScript를 켜 주세요.</p></noscript>
+    <noscript><p><a href="../sounds/umber.mp3?v=101">황혼의 현악 듣기</a> · 체험하려면 JavaScript를 켜 주세요.</p></noscript>
   </main>
   <dialog id="library" aria-labelledby="library-title">
     <div class="dialog-top">
@@ -218,6 +227,7 @@
     <div class="tracks"></div>
   </dialog>
   <script type="application/json" id="player-labels">{
+  "1.0.1 preview": "1.0.1 미리 듣기",
   "Moonlit tide": "달빛 물결",
   "Deep space": "깊은 우주",
   "Wordless choir": "가사 없는 합창",
@@ -245,9 +255,20 @@
   "Start 10s demo": "10초 체험",
   "Add piano": "피아노 추가",
   "Remove piano": "피아노 빼기",
-  "Could not play this preview. Please try again.": "재생하지 못했어요. 다시 시도해 주세요."
+  "Could not play this preview. Please try again.": "재생하지 못했어요. 다시 시도해 주세요.",
+  "Dusk strings": "황혼의 현악",
+  "Window breeze": "창가의 바람",
+  "Harp by moonlight": "달빛 아래 하프",
+  "Felt piano": "펠트 피아노",
+  "Hollow wood": "공명하는 나무",
+  "Valley birdsong": "계곡의 새소리",
+  "Woodland leaves": "숲속 나뭇잎",
+  "Sunlit window": "햇살이 비치는 창문",
+  "Passing lights": "지나가는 불빛",
+  "Summer crickets": "여름밤 풀벌레",
+  "Kalimba": "칼림바"
 }</script>
-  <script src="../player.js?v=ecf4fee07e"></script>
+  <script src="../player.js?v=14778e3c1b"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="하단 메뉴">

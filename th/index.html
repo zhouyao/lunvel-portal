@@ -47,14 +47,14 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg>เสียงบรรยากาศสำหรับ iPhone และ iPad</p>
+        <p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M2 11v2M7 7v10M12 2v20M17 9v6M22 5v14"/></svg><span>ฟังตัวอย่าง 1.0.1</span></p>
         <h1>เสียงที่ใช่<br>ในทุกช่วงเวลา</h1>
-        <p class="lead">อ่านหนังสือคลอเสียงฝน หลับไปกับเสียงคลื่น หรือเติมเสียงของคนที่คิดถึงลงไปเบา ๆ</p>
+        <p class="lead">อ่านหนังสือคลอเสียงฝน หลับไปกับเสียงเครื่องสายแผ่วเบา หรือเติมเสียงของคนที่คิดถึงลงไปเบา ๆ</p>
         <div class="sample">
-          <button class="play" data-label="ลองฟัง"><span>ลองฟัง</span></button>
+          <button class="play" aria-describedby="sample-title" data-label="ลองฟัง"><span>ลองฟัง</span></button>
           <div class="track">
             <div class="wave" aria-hidden="true"></div>
-            <div>คลื่นแสงจันทร์ <time>0:20</time></div>
+            <div id="sample-title" style="display:flex; justify-content:space-between; gap:.4em"><span>เสียงสายยามพลบค่ำ</span><time>0:20</time></div>
           </div>
         </div>
       </div>
@@ -68,10 +68,19 @@
           <button class="round" aria-label="ฉากถัดไป"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
         </div>
       </div>
+      <p class="instructions" style="max-width: 48em; min-height: auto; margin: 0 0 1.6rem">เวอร์ชัน <bdi>1.0.1</bdi> อยู่ระหว่างการตรวจสอบและยังไม่เปิดให้ดาวน์โหลดบน App Store ลองฟัง “จิ้งหรีดคืนฤดูร้อน” และ “คาลิมบา” รวมถึงเสียงฝนใน “ฝนที่หน้าต่าง” และเสียงฟืนใน “บ้านในป่า” ที่ปรับใหม่ได้ที่นี่</p>
       <div class="gallery">
         <button class="card" data-scene="sleep" aria-haspopup="dialog">
           <span class="cover"><img src="../art/sleep.svg" alt="" width="144" height="192"></span>
           <span>นอนหลับ</span>
+        </button>
+        <button class="card" data-scene="wake" style="--ink:#9bb4d0; --x:50%; --y:45.31%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/wake.svg" alt="" width="144" height="192"></span>
+          <span>ตื่นกลางดึก</span>
+        </button>
+        <button class="card" data-scene="nap" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
+          <span>งีบหลับ</span>
         </button>
         <button class="card" data-scene="reading" aria-haspopup="dialog">
           <span class="cover"><img src="../art/reading.svg" alt="" width="144" height="192"></span>
@@ -81,17 +90,17 @@
           <span class="cover"><img src="../art/focus.svg" alt="" width="144" height="192"></span>
           <span>สมาธิ</span>
         </button>
-        <button class="card" data-scene="commute" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
-          <span>การเดินทาง</span>
+        <button class="card" data-scene="relax" style="--ink:#a3cbac; --x:75.69%; --y:30.73%" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/relax.svg" alt="" width="144" height="192"></span>
+          <span>ผ่อนคลาย</span>
         </button>
         <button class="card" data-scene="rain" aria-haspopup="dialog">
           <span class="cover"><img src="../art/rain.svg" alt="" width="144" height="192"></span>
           <span>วันฝนตก</span>
         </button>
-        <button class="card" data-scene="nap" aria-haspopup="dialog">
-          <span class="cover"><img src="../art/nap.svg" alt="" width="144" height="192"></span>
-          <span>งีบหลับ</span>
+        <button class="card" data-scene="commute" aria-haspopup="dialog">
+          <span class="cover"><img src="../art/commute.svg" alt="" width="144" height="192"></span>
+          <span>การเดินทาง</span>
         </button>
         <button class="card" data-scene="home" aria-haspopup="dialog">
           <span class="cover"><img src="../art/home.svg" alt="" width="144" height="192"></span>
@@ -208,7 +217,7 @@
       <p>เลือกเสียงสำหรับอ่านหนังสือ จดจ่อ หรือเข้านอนบน iPhone และ iPad ที่ใช้ iOS หรือ iPadOS 17 ขึ้นไป ใช้ Apple Watch ควบคุม iPhone หรือฟังจากนาฬิกาโดยตรงได้ ไม่ต้องสมัครบัญชี เสียงที่อัดจะอยู่ในอุปกรณ์จนกว่าคุณจะเลือกซิงค์ผ่าน iCloud หรือส่งออก</p>
       <a href="support.html">อ่านคู่มือ<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </aside>
-    <noscript><p><a href="../sounds/coast.mp3">ฟังคลื่นแสงจันทร์</a> · เปิด JavaScript เพื่อทดลองใช้งาน</p></noscript>
+    <noscript><p><a href="../sounds/umber.mp3?v=101">ฟังเสียงสายยามพลบค่ำ</a> · เปิด JavaScript เพื่อทดลองใช้งาน</p></noscript>
   </main>
   <dialog id="library" aria-labelledby="library-title">
     <div class="dialog-top">
@@ -218,6 +227,7 @@
     <div class="tracks"></div>
   </dialog>
   <script type="application/json" id="player-labels">{
+  "1.0.1 preview": "ฟังตัวอย่าง 1.0.1",
   "Moonlit tide": "คลื่นแสงจันทร์",
   "Deep space": "อวกาศลึก",
   "Wordless choir": "ประสานเสียงไร้ถ้อยคำ",
@@ -245,9 +255,20 @@
   "Start 10s demo": "ลอง 10 วินาที",
   "Add piano": "เพิ่มเปียโน",
   "Remove piano": "เอาเปียโนออก",
-  "Could not play this preview. Please try again.": "เล่นตัวอย่างไม่ได้ โปรดลองอีกครั้ง"
+  "Could not play this preview. Please try again.": "เล่นตัวอย่างไม่ได้ โปรดลองอีกครั้ง",
+  "Dusk strings": "เสียงสายยามพลบค่ำ",
+  "Window breeze": "ลมพัดผ่านหน้าต่าง",
+  "Harp by moonlight": "ฮาร์ปใต้แสงจันทร์",
+  "Felt piano": "เปียโนนุ่มนวล",
+  "Hollow wood": "ไม้โพรงเสียง",
+  "Valley birdsong": "นกในหุบเขา",
+  "Woodland leaves": "ใบไม้ในป่า",
+  "Sunlit window": "หน้าต่างรับแสงแดด",
+  "Passing lights": "แสงไฟผ่านไป",
+  "Summer crickets": "จิ้งหรีดคืนฤดูร้อน",
+  "Kalimba": "คาลิมบา"
 }</script>
-  <script src="../player.js?v=ecf4fee07e"></script>
+  <script src="../player.js?v=14778e3c1b"></script>
   <footer class="wrap">
     <span>© 2026 Lunvel</span>
     <nav aria-label="ท้ายหน้า">
